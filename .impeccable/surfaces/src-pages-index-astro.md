@@ -17,7 +17,7 @@ OWN-WORLD: Dark blue ink, surf teal, sun gold and coconut white from the supplie
 
 STORY: Recognize the voice entrance, add HypeBot, choose a moment and learn to test or clear it. Community opens the member list on demand.
 
-FIRST VIEWPORT: Dark masthead, wide open sky on the left carrying an oversized two-line headline and Discord invite. Raised hand and shoes intact on the right. Mobile stacks text above the beach.
+FIRST VIEWPORT: Navigation sits in the open sky above the oversized two-line headline and Discord invite. Raised hand and shoes intact on the right. Mobile shares one teal background across the navigation and headline above the beach.
 
 FORM: Beach gig poster, first choice. seed: none (unavailable)
 

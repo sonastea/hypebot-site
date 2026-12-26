@@ -8,7 +8,7 @@ colors:
   sun-hover: "#ffda85"
   pulse: "#53f6ed"
   deep-teal: "#006c7a"
-  surf: "#067791"
+  sky: "#035f7a"
   mist: "#c4dbe1"
   slate: "#344d57"
   field: "#fffdf6"
@@ -89,25 +89,25 @@ Full-bleed art and flat color bands alternate with ink. The visor's cyan pulse m
 
 **Key Characteristics:**
 
-- Supplied robot art at full strength, with no overlay
+- Navigation in the shaded sky, with the robot unobstructed
 - One slanted headline per section
 - Gold actions, cyan command values
 - Flat panels and bands
 
 ## Colors
 
-Sunset colors against a dark blue ground, matched to the artwork. `--ink`, `--cream`, `--sun` and `--pulse` are custom properties in `src/styles/global.css`. The rest are literals in the component that uses them.
+Sunset colors against a dark blue ground, matched to the artwork. `--ink`, `--sky`, `--cream`, `--sun` and `--pulse` are custom properties in `src/styles/global.css`. The rest are literals in the component that uses them.
 
 ### Primary
 
 - **Sun** (#ffbf56): Primary action, step numbers, link hover, avatar ring, closing band.
-- **Sun Hover** (#ffda85): Hover fill for the gold action only.
+- **Sun Hover** (#ffda85): Hover fill for the gold action and hover text for the navigation.
 
 ### Secondary
 
-- **Pulse** (#53f6ed): Command names and values on ink, and the focus ring on gold actions that sit on ink or art.
+- **Pulse** (#53f6ed): Command names and values on ink, and the focus ring on gold actions that sit on ink or teal.
 - **Deep Teal** (#006c7a): Pulse's counterpart on cream. Fills active waveform bars; the duration readout uses the slightly darker #00616c.
-- **Surf** (#067791): Hero background behind the image. The stacked mobile hero uses #035f7a.
+- **Sky** (#035f7a): Background behind the hero image, shared by the navigation and the stacked mobile hero.
 
 ### Neutral
 
@@ -136,7 +136,7 @@ Sunset colors against a dark blue ground, matched to the artwork. `--ink`, `--cr
 - **Body** (400, 1.1rem, 1.45): Instructions. Builder help text is 0.95rem.
 - **Label** (800, 1rem): Form labels.
 
-The wordmark is Hanken Grotesk italic at weight 950, 1.85rem with -0.04em tracking.
+The wordmark is Hanken Grotesk italic at weight 950, clamp(1.4rem, 2.2vw, 2.25rem) with -0.04em tracking, dropping to 1.35rem on phones.
 
 ### Named Rules
 
@@ -145,10 +145,10 @@ The wordmark is Hanken Grotesk italic at weight 950, 1.85rem with -0.04em tracki
 ## Layout
 
 - **Page gutter:** `.wrap` is 88% wide up to 105.6rem, or 91% at 36rem and below. The commands section stops at 80rem; the hero and closing band stop at 120rem.
-- **Hero:** Full image with copy placed over the open sky at 9% top, 6% left. At 48rem and below, centered copy stacks above a square crop positioned at 76% center.
+- **Hero:** Full image with copy placed over the open sky at 14.5% top, 6% left. At 68rem and below, the headline shrinks to 7.7cqw and moves down to 15.5%. At 56rem it shrinks to 7.25cqw. At 48rem and below, centered copy stacks above a square crop positioned at 76% center.
 - **Commands:** 1fr / 1.1fr columns with a clamp(2rem, 7vw, 7rem) gap and clamp(3.5rem, 7.4vw, 8rem) vertical padding. One column, 36rem maximum, at 55rem and below.
 - **Closing band:** 40% portrait beside the gold panel. Stacks and centers at 40rem and below.
-- **Header:** 4.75rem tall, 4rem on phones. The GitHub icon drops out at 36rem and the avatar at 22rem.
+- **Header:** Transparent over the upper left sky, clamp(3.5rem, 6.5vw, 7.5rem) tall. At 48rem and below, it takes up 4rem above the headline. The GitHub icon drops out at 36rem and the avatar at 22rem.
 
 ## Elevation & Depth
 
@@ -180,11 +180,11 @@ Heavy pill with a leading icon, weight 850 at clamp(1.06rem, 1.4vw, 1.45rem).
 
 - **Gold:** Ink on Sun. Hover changes the fill to Sun Hover; press moves down 2px. Transitions run 0.16s and only without a reduced-motion preference.
 - **Ink:** Cream on Ink, for the gold band. Hover keeps the fill and turns the text Sun.
-- **Focus:** 3px outline, 4px offset. Pulse on ink or art, Ink on cream or gold.
+- **Focus:** 3px outline, 4px offset. Pulse on ink or teal, Ink on the beach artwork, cream or gold.
 
 ### Navigation
 
-Cream links at weight 750 on Ink, turning Sun on hover. Community opens a dialog and falls back to the support invite without JavaScript.
+Cream links at weight 750 over the shaded sky, turning Sun Hover on hover. Community opens a dialog and falls back to the support invite without JavaScript.
 
 ### Text fields
 

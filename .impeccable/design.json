@@ -94,10 +94,10 @@
           "oklch(95% 0.025 210)"
         ]
       },
-      "surf": {
+      "sky": {
         "role": "secondary",
-        "displayName": "Surf",
-        "canonical": "#067791",
+        "displayName": "Sky",
+        "canonical": "#035f7a",
         "tonalRamp": [
           "oklch(15% 0.043 220)",
           "oklch(27% 0.062 220)",
@@ -214,8 +214,13 @@
     "breakpoints": [
       {
         "name": "hero-offset",
-        "value": "61rem",
-        "purpose": "At or below: Hero copy moves up to 6% from the top."
+        "value": "68rem",
+        "purpose": "At or below: Hero copy moves to 15.5% from the top."
+      },
+      {
+        "name": "compact-poster",
+        "value": "56rem",
+        "purpose": "Above 48rem through 56rem: Smaller headline and compact invite button."
       },
       {
         "name": "commands-stack",
@@ -230,7 +235,7 @@
       {
         "name": "hero-stack",
         "value": "48rem",
-        "purpose": "At or below: Hero copy moves above a square crop."
+        "purpose": "At or below: Navigation and hero copy share a teal background above a square crop."
       },
       {
         "name": "closer-stack",
@@ -274,9 +279,9 @@
     {
       "name": "Header Links",
       "kind": "nav",
-      "description": "Section, community and repository links on ink.",
+      "description": "Section, community and repository links over the sky.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">Commands</a><a href=\"#\">Community</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 3rem); min-height: 4.75rem; padding-inline: 1.5rem; background: var(--ink); color: var(--cream); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: 1.06rem; font-weight: 750; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 0.75rem; } .ds-nav a:hover { color: var(--sun); } .ds-nav a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } @media (max-width: 36rem) { .ds-nav { min-height: 4rem; gap: 1rem; font-size: 0.92rem; } }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 3rem); min-height: clamp(3.5rem, 6.5vw, 7.5rem); padding-inline: 1.5rem; background: var(--sky); color: var(--cream); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: clamp(1rem, 1.2vw, 1.3rem); font-weight: 750; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 0.75rem; } .ds-nav a:hover { color: #ffda85; } .ds-nav a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } @media (max-width: 48rem) { .ds-nav { min-height: 4rem; } } @media (max-width: 36rem) { .ds-nav { font-size: 0.92rem; } }"
     },
     {
       "name": "Text Field",
@@ -306,14 +311,14 @@
       "kind": "custom",
       "description": "Slanted, outlined hero lettering. Fixed size here; the site scales it with the poster.",
       "html": "<div class=\"ds-poster\"><p class=\"ds-headline\">Make an<br>entrance.</p></div>",
-      "css": ".ds-poster { padding: 2rem; background: #067791; } .ds-headline { width: fit-content; margin: 0; color: var(--cream); font: 400 4rem/0.99 var(--display); text-transform: uppercase; transform: rotate(-5deg) skewX(-7deg); text-shadow: -0.028em 0.045em 0 var(--ink); -webkit-text-stroke: 0.022em var(--ink); paint-order: stroke fill; }"
+      "css": ".ds-poster { padding: 2rem; background: var(--sky); } .ds-headline { width: fit-content; margin: 0; color: var(--cream); font: 400 4rem/0.99 var(--display); text-transform: uppercase; transform: rotate(-5deg) skewX(-7deg); text-shadow: -0.028em 0.045em 0 var(--ink); -webkit-text-stroke: 0.022em var(--ink); paint-order: stroke fill; }"
     }
   ],
   "narrative": {
     "northStar": "The Beach Gig Poster",
     "overview": "The robot artwork sets the palette: dark blue ink, surf teal, sun gold and coconut cream. Slanted Anton headlines carry the poster voice. Hanken Grotesk handles everything people need to read or operate.\n\nFull-bleed art and flat color bands alternate with ink. The visor's cyan pulse marks command text, and its waveform returns as the duration slider.",
     "keyCharacteristics": [
-      "Supplied robot art at full strength, with no overlay",
+      "Navigation in the shaded sky, with the robot unobstructed",
       "One slanted headline per section",
       "Gold actions, cyan command values",
       "Flat panels and bands"
@@ -346,6 +351,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "e3b6dcad22803d26ae1b706d62de765eb10860a32e081e23e5ce5542a3f49c91"
+    "digest": "6ff8c30604912c925113b63011d9ac7e554fce2118214cc81ceae9da6692da31"
   }
 }
