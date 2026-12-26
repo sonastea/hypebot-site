@@ -1,5 +1,4 @@
-# Use patched selector parsers until SVGO and Tailwind Typography update theirs.
+# Use patched selector parsers until SVGO updates its dependencies.
 overrides:
   "svgo@4.1.0>css-select": "7.0.0"
   "svgo@4.1.0>css-what": "8.1.0"
-  "@tailwindcss/typography@0.5.20>postcss-selector-parser": "6.1.6"

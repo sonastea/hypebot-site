@@ -8,6 +8,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   server: { port: 3000, host: true },
   site: "https://hypebot.dev",
+  // Production CSP only allows same-origin stylesheets and font files.
+  build: { inlineStylesheets: "never" },
   integrations: [
     icon({
       include: {
@@ -17,6 +19,7 @@ export default defineConfig({
     sitemap(),
   ],
   vite: {
+    build: { assetsInlineLimit: 0 },
     plugins: [tailwindcss()],
   },
 });

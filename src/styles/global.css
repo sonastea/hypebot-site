@@ -1,12 +1,90 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource-variable/hanken-grotesk";
 
-@theme {
-  --color-primary: #e2fcef;
-  --color-secondary: #9b287b;
-  --color-accent: #5c164e;
-  --color-fallback_text: #414a4c;
-  --color-primary_text: #1c380f;
+:root {
+  --ink: #081c30;
+  --cream: #fff3d9;
+  --sun: #ffbf56;
+  --pulse: #53f6ed;
+  --display: "Anton", Impact, sans-serif;
+  font-family: "Hanken Grotesk Variable", sans-serif;
+  color: var(--cream);
+  background: var(--ink);
+  scrollbar-color: #258397 var(--ink);
+  text-underline-offset: 0.2em;
+}
 
-  --font-sans: "InterVariable", "Inter", system-ui, sans-serif;
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+a:hover,
+button:hover {
+  color: var(--sun);
+}
+.wrap {
+  width: min(88%, 105.6rem);
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: var(--ink);
+  padding: 0.8rem;
+  z-index: 2;
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.84em 1.45em;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: clamp(1.06rem, 1.4vw, 1.45rem);
+  line-height: 1.2;
+  font-weight: 850;
+  border-radius: 2em;
+  box-shadow: 0 0.2em 0.1em #071c3099;
+}
+.action:hover {
+  background: #ffda85;
+  color: var(--ink);
+}
+.action:focus-visible {
+  outline-color: var(--pulse);
+}
+.action:active {
+  transform: translateY(2px);
+}
+@media (max-width: 36rem) {
+  .wrap {
+    width: 91%;
+  }
+  .action {
+    padding-inline: 1.15em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .action {
+    transition:
+      background-color 0.16s,
+      transform 0.16s;
+  }
 }

@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import Footer from "@components/footer.astro";
 import Navbar from "@components/navbar.astro";
+import { getImage } from "astro:assets";
+import landing from "../hypebot_landing.png";
 import { SEO } from "astro-seo";
 
 export interface Props {
@@ -9,10 +11,13 @@ export interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
-const openGraphImageURL = new URL(
-  "/open_graph_image.png",
-  Astro.site,
-).toString();
+const social = await getImage({
+  src: landing,
+  format: "jpg",
+  width: 1200,
+  quality: 88,
+});
+const openGraphImageURL = new URL(social.src, Astro.site).toString();
 
 const { title } = Astro.props;
 ---
@@ -21,25 +26,24 @@ const { title } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081c30" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
     <SEO
       title={title}
       canonical={canonicalURL}
-      description={
-        "HypeBot is a discord bot that plays a song when a user joins a voice channel."
-      }
+      description="Give yourself an entrance song on Discord. Choose up to 15 seconds of a YouTube video and HypeBot plays your clip when you join a voice channel."
       openGraph={{
         basic: {
           url: canonicalURL,
           type: "website",
-          title: "HypeBot - discord bot is hyped",
+          title,
           image: openGraphImageURL,
         },
         image: {
-          alt: "HypeBot Playing Song in a Discord Server",
+          alt: "HypeBot striking a rock pose on the beach at sunset",
         },
       }}
       twitter={{
@@ -48,22 +52,13 @@ const { title } = Astro.props;
         card: "summary_large_image",
       }}
     />
-    <title>{title}</title>
   </head>
-  <body class="bg-primary">
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <Navbar />
     <slot />
     <Footer />
-    <style is:global>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-      }
-
-      img {
-        content-visibility: auto;
-      }
-    </style>
   </body>
 </html>

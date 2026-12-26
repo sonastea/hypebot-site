@@ -1,26 +1,76 @@
 ---
 import { Icon } from "astro-icon/components";
-import Container from "./container.astro";
+import { Image } from "astro:assets";
+import portrait from "../hypebot_portrait.png";
+import Community from "./community.astro";
 ---
 
-<Container>
-  <header>
-    <nav class="flex flex-col md:flex-row justify-between items-center py-4">
-      <a href="/" class="text-lg md:text-2xl group">
-        <span class="group-hover:text-secondary/90 font-semibold inline-block text-accent">
-          HypeBot
-        </span>
-      </a>
-      <div class="hidden md:block">
-        <a
-          class="text-primary_text group"
-          href="https://github.com/sonastea/hypebot"
-          target="_blank"
-          rel="noopener noreferer"
-        >
-          <Icon class="w-8 h-8 group-hover:text-accent" name="bx:bxl-github" />
-        </a>
-      </div>
-    </nav>
-  </header>
-</Container>
+<header>
+  <nav class="wrap flex items-center" aria-label="Main">
+    <a href="/" class="brand flex items-center gap-3 mr-auto">
+      <Image
+        src={portrait}
+        width={104}
+        format="webp"
+        quality={90}
+        loading="eager"
+        alt=""
+      />
+      HypeBot
+    </a>
+    <a href="#commands">Commands</a>
+    <Community />
+    <a
+      href="https://github.com/sonastea/hypebot"
+      aria-label="HypeBot on GitHub"
+      class="github"
+    >
+      <Icon name="bx:bxl-github" size={26} aria-hidden="true" />
+    </a>
+  </nav>
+</header>
+
+<style>
+  nav {
+    min-height: 4.75rem;
+    gap: clamp(1.2rem, 3vw, 3rem);
+    font-weight: 750;
+    font-size: 1.06rem;
+  }
+  nav a:not(.brand) {
+    padding-block: 0.75rem;
+  }
+  .brand {
+    font-size: 1.85rem;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+    font-style: italic;
+  }
+  .brand img {
+    width: 2.85rem;
+    border: 2px solid var(--sun);
+    border-radius: 50%;
+  }
+  @media (max-width: 36rem) {
+    nav {
+      min-height: 4rem;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+    .brand {
+      font-size: 1.35rem;
+      gap: 0.4rem;
+    }
+    .brand img {
+      width: 2.1rem;
+    }
+    .github {
+      display: none;
+    }
+  }
+  @media (max-width: 22rem) {
+    .brand img {
+      display: none;
+    }
+  }
+</style>

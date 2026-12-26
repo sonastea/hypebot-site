@@ -1,20 +1,141 @@
 ---
 import { Icon } from "astro-icon/components";
-const year = new Date().getFullYear();
+import { Image } from "astro:assets";
+import portrait from "../hypebot_portrait.png";
+import Invite from "./invite.astro";
 ---
 
-<footer class="my-12">
-  <div class="flex flex-col-reverse md:flex-row justify-center items-center">
-    <p class="text-primary_text">
-      Copyright © {year} HypeBot. All rights reserved.
-    </p>
-    <a
-      class="text-primary_text group md:hidden"
-      href="https://github.com/sonastea/hypebot"
-      target="_blank"
-      rel="noopener noreferer"
-    >
-      <Icon class="w-8 h-8 group-hover:text-accent" name="bx:bxl-github" />
-    </a>
+<footer>
+  <div class="closer">
+    <Image
+      src={portrait}
+      alt="HypeBot in the evening sun"
+      widths={[480, 800, 1254]}
+      sizes="(max-width: 40rem) 100vw, 40vw"
+      format="webp"
+      quality={86}
+    />
+    <div class="join">
+      <h2>Take the mic.</h2>
+      <p>Pick a different entrance for every server.</p>
+      <Invite />
+    </div>
+  </div>
+  <div class="wrap flex items-center flex-wrap gap-x-7 gap-y-3 py-7">
+    <div class="credits flex flex-wrap gap-x-6 gap-y-1 mr-auto">
+      <span>© {new Date().getFullYear()} HypeBot</span>
+      <span id="stats" hidden></span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a
+        href="https://discord.com/invite/y5XaQCbGXR"
+        class="flex items-center gap-2"
+      >
+        <Icon name="bx:bxl-discord-alt" size={21} aria-hidden="true" /> Support
+        server
+      </a>
+      <a
+        href="https://github.com/sonastea/hypebot"
+        class="flex items-center gap-2"
+      >
+        <Icon name="bx:bxl-github" size={20} aria-hidden="true" /> GitHub
+      </a>
+    </div>
   </div>
 </footer>
+
+<script>
+  const stats = document.querySelector<HTMLElement>("#stats")!;
+  const base = import.meta.env.PUBLIC_HYPEAPI ?? "https://hypebot.dev";
+  async function getStats() {
+    try {
+      const response = await fetch(`${base}/stats`, {
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error();
+      const { servers, users } = await response.json();
+      if (![servers, users].every((n) => /^\d+$/.test(n))) throw new Error();
+      stats.textContent = `${Number(users).toLocaleString()} members across ${Number(servers).toLocaleString()} servers all time`;
+      stats.hidden = false;
+    } catch {
+      stats.hidden = true;
+    }
+  }
+  getStats();
+  setInterval(getStats, 60000);
+</script>
+
+<style>
+  .closer {
+    display: grid;
+    grid-template-columns: 40% auto;
+    align-items: center;
+    color: var(--ink);
+    background: var(--sun);
+    max-width: 120rem;
+    margin: auto;
+  }
+  .closer img {
+    width: 100%;
+    height: 100%;
+    max-height: 30rem;
+    object-fit: cover;
+    object-position: 50% 23%;
+  }
+  .join {
+    padding: 3rem 8vw;
+  }
+  h2 {
+    font: 400 clamp(3rem, 6vw, 6rem)/1.1 var(--display);
+    text-transform: uppercase;
+    transform: skewX(-7deg);
+  }
+  p {
+    font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+    font-weight: 650;
+    margin: 0.7rem 0 1.6rem;
+  }
+  .join :global(.action) {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: none;
+  }
+  .join :global(.action:hover) {
+    color: var(--sun);
+  }
+  .join :global(.action:focus-visible) {
+    outline-color: var(--ink);
+  }
+  .wrap {
+    font-weight: 700;
+  }
+  .wrap span {
+    color: #bad4df;
+    font-weight: 500;
+  }
+  @media (max-width: 53rem) {
+    .credits {
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 40rem) {
+    .closer {
+      grid-template-columns: 100%;
+      text-align: center;
+    }
+    .closer img {
+      aspect-ratio: 1.6;
+      height: auto;
+    }
+    .join {
+      padding: 2.5rem 1rem;
+    }
+    .wrap {
+      justify-content: center;
+    }
+    .credits {
+      text-align: center;
+      width: 100%;
+    }
+  }
+</style>

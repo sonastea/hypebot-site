@@ -1,7 +1,7 @@
 {
   "name": "hypebot-site",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "^26.3.0"
@@ -18,7 +18,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/inter": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/anton": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "astro-icon": "^1.2.0",
@@ -31,7 +32,6 @@
     "@astrojs/ts-plugin": "^1.11.1",
     "@eslint/js": "^10.0.1",
     "@iconify-json/bx": "^1.2.3",
-    "@tailwindcss/typography": "^0.5.20",
     "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",

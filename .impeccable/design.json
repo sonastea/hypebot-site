@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T20:20:56Z",
+  "title": "Design System: HypeBot",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#081c30",
+        "tonalRamp": [
+          "oklch(15% 0.021 251)",
+          "oklch(27% 0.031 251)",
+          "oklch(38% 0.040 251)",
+          "oklch(50% 0.047 251)",
+          "oklch(61% 0.047 251)",
+          "oklch(73% 0.040 251)",
+          "oklch(84% 0.028 251)",
+          "oklch(95% 0.014 251)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff3d9",
+        "tonalRamp": [
+          "oklch(15% 0.016 86)",
+          "oklch(27% 0.024 86)",
+          "oklch(38% 0.031 86)",
+          "oklch(50% 0.036 86)",
+          "oklch(61% 0.036 86)",
+          "oklch(73% 0.031 86)",
+          "oklch(84% 0.022 86)",
+          "oklch(95% 0.011 86)"
+        ]
+      },
+      "sun": {
+        "role": "primary",
+        "displayName": "Sun",
+        "canonical": "#ffbf56",
+        "tonalRamp": [
+          "oklch(15% 0.063 77)",
+          "oklch(27% 0.091 77)",
+          "oklch(38% 0.119 77)",
+          "oklch(50% 0.140 77)",
+          "oklch(61% 0.140 77)",
+          "oklch(73% 0.119 77)",
+          "oklch(84% 0.084 77)",
+          "oklch(95% 0.042 77)"
+        ]
+      },
+      "sun-hover": {
+        "role": "primary",
+        "displayName": "Sun Hover",
+        "canonical": "#ffda85",
+        "tonalRamp": [
+          "oklch(15% 0.050 87)",
+          "oklch(27% 0.073 87)",
+          "oklch(38% 0.095 87)",
+          "oklch(50% 0.112 87)",
+          "oklch(61% 0.112 87)",
+          "oklch(73% 0.095 87)",
+          "oklch(84% 0.067 87)",
+          "oklch(95% 0.034 87)"
+        ]
+      },
+      "pulse": {
+        "role": "secondary",
+        "displayName": "Pulse",
+        "canonical": "#53f6ed",
+        "tonalRamp": [
+          "oklch(15% 0.060 190)",
+          "oklch(27% 0.087 190)",
+          "oklch(38% 0.113 190)",
+          "oklch(50% 0.133 190)",
+          "oklch(61% 0.133 190)",
+          "oklch(73% 0.113 190)",
+          "oklch(84% 0.080 190)",
+          "oklch(95% 0.040 190)"
+        ]
+      },
+      "deep-teal": {
+        "role": "secondary",
+        "displayName": "Deep Teal",
+        "canonical": "#006c7a",
+        "tonalRamp": [
+          "oklch(15% 0.038 210)",
+          "oklch(27% 0.055 210)",
+          "oklch(38% 0.072 210)",
+          "oklch(50% 0.084 210)",
+          "oklch(61% 0.084 210)",
+          "oklch(73% 0.072 210)",
+          "oklch(84% 0.051 210)",
+          "oklch(95% 0.025 210)"
+        ]
+      },
+      "surf": {
+        "role": "secondary",
+        "displayName": "Surf",
+        "canonical": "#067791",
+        "tonalRamp": [
+          "oklch(15% 0.043 220)",
+          "oklch(27% 0.062 220)",
+          "oklch(38% 0.081 220)",
+          "oklch(50% 0.095 220)",
+          "oklch(61% 0.095 220)",
+          "oklch(73% 0.081 220)",
+          "oklch(84% 0.057 220)",
+          "oklch(95% 0.028 220)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#c4dbe1",
+        "tonalRamp": [
+          "oklch(15% 0.012 215)",
+          "oklch(27% 0.017 215)",
+          "oklch(38% 0.022 215)",
+          "oklch(50% 0.026 215)",
+          "oklch(61% 0.026 215)",
+          "oklch(73% 0.022 215)",
+          "oklch(84% 0.016 215)",
+          "oklch(95% 0.008 215)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#344d57",
+        "tonalRamp": [
+          "oklch(15% 0.016 225)",
+          "oklch(27% 0.023 225)",
+          "oklch(38% 0.030 225)",
+          "oklch(50% 0.035 225)",
+          "oklch(61% 0.035 225)",
+          "oklch(73% 0.030 225)",
+          "oklch(84% 0.021 225)",
+          "oklch(95% 0.010 225)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#fffdf6",
+        "tonalRamp": [
+          "oklch(15% 0.004 94)",
+          "oklch(27% 0.006 94)",
+          "oklch(38% 0.008 94)",
+          "oklch(50% 0.009 94)",
+          "oklch(61% 0.009 94)",
+          "oklch(73% 0.008 94)",
+          "oklch(84% 0.006 94)",
+          "oklch(95% 0.003 94)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "canonical": "#952913",
+        "tonalRamp": [
+          "oklch(15% 0.066 33)",
+          "oklch(27% 0.096 33)",
+          "oklch(38% 0.125 33)",
+          "oklch(50% 0.147 33)",
+          "oklch(61% 0.147 33)",
+          "oklch(73% 0.125 33)",
+          "oklch(84% 0.088 33)",
+          "oklch(95% 0.044 33)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step and builder titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Instructions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "action-lift",
+        "value": "0 0.2em 0.1em #071c3099",
+        "purpose": "Gold action in the hero and community dialog."
+      },
+      {
+        "name": "headline-offset",
+        "value": "-0.028em 0.045em 0 #081c30",
+        "purpose": "Hero headline text-shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "action-feedback",
+        "value": "background-color 0.16s, transform 0.16s",
+        "purpose": "Action hover and 2px press, without a reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-offset",
+        "value": "61rem",
+        "purpose": "At or below: Hero copy moves up to 6% from the top."
+      },
+      {
+        "name": "commands-stack",
+        "value": "55rem",
+        "purpose": "At or below: Commands become one column."
+      },
+      {
+        "name": "footer-credits",
+        "value": "53rem",
+        "purpose": "At or below: Copyright and stats stack."
+      },
+      {
+        "name": "hero-stack",
+        "value": "48rem",
+        "purpose": "At or below: Hero copy moves above a square crop."
+      },
+      {
+        "name": "closer-stack",
+        "value": "40rem",
+        "purpose": "At or below: Closing band stacks and centers."
+      },
+      {
+        "name": "phone",
+        "value": "36rem",
+        "purpose": "At or below: 91% gutter, compact header, GitHub icon hidden."
+      },
+      {
+        "name": "narrow-preview",
+        "value": "23rem",
+        "purpose": "At or below: Smaller command text."
+      },
+      {
+        "name": "narrow-header",
+        "value": "22rem",
+        "purpose": "At or below: Header avatar hidden."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Primary action on artwork or ink.",
+      "html": "<a class=\"ds-action\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z\"/></svg>Add to Discord</a>",
+      "css": ".ds-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: 0.84em 1.45em; background: var(--sun); color: var(--ink); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: clamp(1.06rem, 1.4vw, 1.45rem); line-height: 1.2; font-weight: 850; text-decoration: none; border-radius: 2em; box-shadow: 0 0.2em 0.1em #071c3099; } .ds-action:hover { background: #ffda85; color: var(--ink); } .ds-action:focus-visible { outline: 3px solid var(--pulse); outline-offset: 4px; } .ds-action:active { transform: translateY(2px); } @media (max-width: 36rem) { .ds-action { padding-inline: 1.15em; } } @media (prefers-reduced-motion: no-preference) { .ds-action { transition: background-color 0.16s, transform 0.16s; } }"
+    },
+    {
+      "name": "Ink Action",
+      "kind": "button",
+      "refersTo": "action-on-sun",
+      "description": "Invite action on the gold closing band.",
+      "html": "<div class=\"ds-sun-band\"><a class=\"ds-action-ink\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z\"/></svg>Add to Discord</a></div>",
+      "css": ".ds-sun-band { padding: 1.5rem; background: var(--sun); color: var(--ink); } .ds-action-ink { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: 0.84em 1.45em; background: var(--ink); color: var(--cream); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: clamp(1.06rem, 1.4vw, 1.45rem); line-height: 1.2; font-weight: 850; text-decoration: none; border-radius: 2em; box-shadow: none; } .ds-action-ink:hover { background: var(--ink); color: var(--sun); } .ds-action-ink:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; } .ds-action-ink:active { transform: translateY(2px); } @media (max-width: 36rem) { .ds-action-ink { padding-inline: 1.15em; } } @media (prefers-reduced-motion: no-preference) { .ds-action-ink { transition: background-color 0.16s, transform 0.16s; } }"
+    },
+    {
+      "name": "Header Links",
+      "kind": "nav",
+      "description": "Section, community and repository links on ink.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">Commands</a><a href=\"#\">Community</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 3rem); min-height: 4.75rem; padding-inline: 1.5rem; background: var(--ink); color: var(--cream); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: 1.06rem; font-weight: 750; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 0.75rem; } .ds-nav a:hover { color: var(--sun); } .ds-nav a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } @media (max-width: 36rem) { .ds-nav { min-height: 4rem; gap: 1rem; font-size: 0.92rem; } }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Labeled builder input with help text below.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-song\">YouTube link</label><input id=\"ds-song\" placeholder=\"https://youtu.be/…\" aria-describedby=\"ds-song-help\"><p id=\"ds-song-help\">Use a video under 10 minutes. No live streams.</p></div>",
+      "css": ".ds-field { padding: 1.25rem; background: var(--cream); color: var(--ink); font-family: \"Hanken Grotesk Variable\", sans-serif; } .ds-field label { display: block; margin-bottom: 0.35rem; font-weight: 800; } .ds-field input { box-sizing: border-box; width: 100%; height: 3rem; padding-inline: 0.85rem; background: #fffdf6; color: inherit; font: inherit; border: 1px solid #857c6c; border-radius: 0.5rem; } .ds-field input::placeholder { color: #56636c; } .ds-field input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } .ds-field p { margin: 0.35rem 0 0; color: #344d57; font-size: 0.95rem; line-height: 1.45; }"
+    },
+    {
+      "name": "Duration Waveform",
+      "kind": "custom",
+      "description": "Range input over half-second bars. Shown at 8 seconds.",
+      "html": "<div class=\"ds-wave\"><svg aria-hidden=\"true\" viewBox=\"0 0 150 40\" preserveAspectRatio=\"none\"><rect class=\"ds-on\" x=\"1\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"6\" y=\"13\" width=\"3\" height=\"14\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"11\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"16\" y=\"15\" width=\"3\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"21\" y=\"11.5\" width=\"3\" height=\"17\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"26\" y=\"5\" width=\"3\" height=\"30\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"31\" y=\"1\" width=\"3\" height=\"38\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"36\" y=\"7\" width=\"3\" height=\"26\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"41\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"46\" y=\"11\" width=\"3\" height=\"18\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"51\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"56\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"61\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"66\" y=\"5\" width=\"3\" height=\"30\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"71\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"76\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect x=\"81\" y=\"8\" width=\"3\" height=\"24\" rx=\"1.5\"/><rect x=\"86\" y=\"3\" width=\"3\" height=\"34\" rx=\"1.5\"/><rect x=\"91\" y=\"7.5\" width=\"3\" height=\"25\" rx=\"1.5\"/><rect x=\"96\" y=\"12.5\" width=\"3\" height=\"15\" rx=\"1.5\"/><rect x=\"101\" y=\"15.5\" width=\"3\" height=\"9\" rx=\"1.5\"/><rect x=\"106\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect x=\"111\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect x=\"116\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect x=\"121\" y=\"11\" width=\"3\" height=\"18\" rx=\"1.5\"/><rect x=\"126\" y=\"7\" width=\"3\" height=\"26\" rx=\"1.5\"/><rect x=\"131\" y=\"13\" width=\"3\" height=\"14\" rx=\"1.5\"/><rect x=\"136\" y=\"15.5\" width=\"3\" height=\"9\" rx=\"1.5\"/><rect x=\"141\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect x=\"146\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/></svg><input type=\"range\" min=\"0.5\" max=\"15\" step=\"0.5\" value=\"8\" aria-label=\"Duration\" aria-valuetext=\"8 seconds\"></div>",
+      "css": ".ds-wave { position: relative; background: var(--cream); color: var(--ink); } .ds-wave svg { position: absolute; inset: 0.25rem 0.5rem; width: calc(100% - 1rem); height: 2.5rem; pointer-events: none; fill: #b6b5a8; } .ds-wave .ds-on { fill: #006c7a; } .ds-wave input { position: relative; display: block; width: 100%; height: 3rem; margin: 0; appearance: none; background: transparent; cursor: pointer; } .ds-wave input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } .ds-wave input::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--cream); background: var(--ink); border-radius: 50%; } .ds-wave input::-moz-range-thumb { width: 0.9rem; height: 0.9rem; border: 2px solid var(--cream); background: var(--ink); border-radius: 50%; } @media (forced-colors: active) { .ds-wave svg { display: none; } .ds-wave input { appearance: auto; } }"
+    },
+    {
+      "name": "Command Preview",
+      "kind": "custom",
+      "refersTo": "command-preview",
+      "description": "Selectable command with highlighted values.",
+      "html": "<div class=\"ds-command\"><code>/set song-url:<b>your-link</b> start-time:<b>0s</b> duration:<b>8</b></code></div>",
+      "css": ".ds-command { padding: 1rem 1.15rem; background: var(--ink); color: var(--cream); border-radius: 0.65rem; overflow-wrap: anywhere; user-select: all; } .ds-command code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 0.9em; } .ds-command b { color: var(--pulse); }"
+    },
+    {
+      "name": "Poster Headline",
+      "kind": "custom",
+      "description": "Slanted, outlined hero lettering. Fixed size here; the site scales it with the poster.",
+      "html": "<div class=\"ds-poster\"><p class=\"ds-headline\">Make an<br>entrance.</p></div>",
+      "css": ".ds-poster { padding: 2rem; background: #067791; } .ds-headline { width: fit-content; margin: 0; color: var(--cream); font: 400 4rem/0.99 var(--display); text-transform: uppercase; transform: rotate(-5deg) skewX(-7deg); text-shadow: -0.028em 0.045em 0 var(--ink); -webkit-text-stroke: 0.022em var(--ink); paint-order: stroke fill; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Beach Gig Poster",
+    "overview": "The robot artwork sets the palette: dark blue ink, surf teal, sun gold and coconut cream. Slanted Anton headlines carry the poster voice. Hanken Grotesk handles everything people need to read or operate.\n\nFull-bleed art and flat color bands alternate with ink. The visor's cyan pulse marks command text, and its waveform returns as the duration slider.",
+    "keyCharacteristics": [
+      "Supplied robot art at full strength, with no overlay",
+      "One slanted headline per section",
+      "Gold actions, cyan command values",
+      "Flat panels and bands"
+    ],
+    "rules": [
+      {
+        "name": "The Pulse on Ink Rule",
+        "body": "Pulse and Sun are text colors on ink only. On cream they fall to 1.2:1 and 1.5:1, so use Deep Teal or Ink there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slant Rule",
+        "body": "Only Anton gets the -7deg skew. Only the hero also rotates.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use Ink text on Sun (10.5:1) and Cream text on Ink (15.6:1).",
+      "Do set commands and parameter names in `code`.",
+      "Do put new controls on the cream panel with visible labels and Ink focus rings.",
+      "Do wrap new motion in `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "Don't set Pulse or Sun text on Cream.",
+      "Don't use Anton for instructions, labels or buttons.",
+      "Don't add shadows to panels, or to actions outside the hero and community dialog.",
+      "Don't tint, redraw or cover the robot."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e3b6dcad22803d26ae1b706d62de765eb10860a32e081e23e5ce5542a3f49c91"
+  }
+}

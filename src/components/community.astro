@@ -1,0 +1,74 @@
+---
+import { Icon } from "astro-icon/components";
+const support = "https://discord.com/invite/y5XaQCbGXR";
+---
+
+<a id="community" href={support} aria-haspopup="dialog" class="py-3">
+  Community
+</a>
+<dialog id="community-dialog" aria-labelledby="community-title" closedby="any">
+  <div class="flex items-center justify-between mb-4">
+    <h2 id="community-title">HypeBot community</h2>
+    <form method="dialog">
+      <button aria-label="Close community" class="p-2" autofocus>
+        <Icon name="bx:x" size={26} aria-hidden="true" />
+      </button>
+    </form>
+  </div>
+  <template>
+    <iframe
+      src="https://discord.com/widget?id=994801248664559637&theme=dark"
+      sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+      title="HypeBot support server members"
+    ></iframe>
+  </template>
+  <a
+    class="action w-full mt-5"
+    href={support}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="bx:bxl-discord-alt" size={24} aria-hidden="true" />
+    Join support server
+  </a>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>("#community")!;
+  const dialog =
+    document.querySelector<HTMLDialogElement>("#community-dialog")!;
+  const template = dialog.querySelector("template")!;
+  trigger.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    template.after(template.content.cloneNode(true));
+    dialog.showModal();
+  });
+  dialog.addEventListener("close", () =>
+    dialog.querySelector("iframe")?.remove(),
+  );
+</script>
+
+<style>
+  dialog {
+    margin: auto;
+    padding: 1.25rem;
+    background: var(--ink);
+    color: var(--cream);
+    width: min(26rem, 94vw);
+    max-height: 92dvh;
+    border-radius: 1rem;
+  }
+  dialog::backdrop {
+    background: rgb(2 20 34 / 75%);
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 850;
+  }
+  iframe {
+    width: 100%;
+    height: min(24rem, 52dvh);
+  }
+</style>
