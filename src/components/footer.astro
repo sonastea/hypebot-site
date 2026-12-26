@@ -16,8 +16,8 @@ import Invite from "./invite.astro";
       quality={86}
     />
     <div class="join">
-      <h2>Take the mic.</h2>
-      <p>Pick a different entrance for every server.</p>
+      <h2>Got a song in mind?</h2>
+      <p>You can use a different one in each server.</p>
       <Invite />
     </div>
   </div>
@@ -55,7 +55,7 @@ import Invite from "./invite.astro";
       if (!response.ok) throw new Error();
       const { servers, users } = await response.json();
       if (![servers, users].every((n) => /^\d+$/.test(n))) throw new Error();
-      stats.textContent = `${Number(users).toLocaleString()} members across ${Number(servers).toLocaleString()} servers all time`;
+      stats.textContent = `${Number(users).toLocaleString()} members across ${Number(servers).toLocaleString()} servers (all time)`;
       stats.hidden = false;
     } catch {
       stats.hidden = true;
@@ -86,7 +86,8 @@ import Invite from "./invite.astro";
     padding: 3rem 8vw;
   }
   h2 {
-    font: 400 clamp(3rem, 6vw, 6rem)/1.1 var(--display);
+    font: 400 clamp(2.6rem, 5vw, 6rem)/1.1 var(--display);
+    text-wrap: balance;
     text-transform: uppercase;
     transform: skewX(-7deg);
   }
@@ -94,6 +95,7 @@ import Invite from "./invite.astro";
     font-size: clamp(1.1rem, 1.65vw, 1.5rem);
     font-weight: 650;
     margin: 0.7rem 0 1.6rem;
+    text-wrap: balance;
   }
   .join :global(.action) {
     background: var(--ink);

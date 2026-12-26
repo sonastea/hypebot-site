@@ -131,8 +131,8 @@ Sunset colors against a dark blue ground, matched to the artwork. `--ink`, `--sk
 ### Hierarchy
 
 - **Display** (400, 8.4cqw, 0.99): Hero only. Uppercase cream with `rotate(-5deg) skewX(-7deg)`, a 0.022em ink stroke and a hard ink offset. Scales with the poster; min(18cqw, 6rem) when stacked.
-- **Headline** (400, clamp(3rem, 5.6vw, 5rem), 1.1): Section headings, uppercase with `skewX(-7deg)`. The closing band goes up to 6rem. Step numbers use the same face and slant at 2rem.
-- **Title** (850, 1.3rem, -0.02em): Step titles. The builder title grows to 1.7rem.
+- **Headline** (400, clamp(3rem, 5.6vw, 5rem), 1.1): Section headings, uppercase with `skewX(-7deg)`. The closing band uses clamp(2.6rem, 5vw, 6rem). Step numbers use the same face and slant at 2.4rem, with a dotted line between steps.
+- **Title** (850, 1.3rem, -0.02em): Step titles. The builder title grows to 1.95rem.
 - **Body** (400, 1.1rem, 1.45): Instructions. Builder help text is 0.95rem.
 - **Label** (800, 1rem): Form labels.
 
@@ -188,15 +188,15 @@ Cream links at weight 750 over the shaded sky, turning Sun Hover on hover. Commu
 
 ### Text fields
 
-3rem tall with a 1px border and a label above. Help sits below. Errors appear as text on blur or submit and set `aria-invalid`; the border does not change.
+3rem tall with a 1px border and a label above. Help sits below. Errors appear as text on blur or submit and set `aria-invalid`, with a thicker red border. A teal outline shows keyboard focus.
 
 ### Duration waveform
 
-A native range input over 30 SVG bars. Each bar is half a second, filled Deep Teal up to the chosen length and #b6b5a8 after it. The thumb is an ink dot with a cream ring. Forced-colors mode hides the bars and restores the native slider.
+A native range input over 30 SVG bars. Each bar is half a second, filled Deep Teal up to the chosen length and #b6b5a8 after it. The thumb is a vertical ink bar with a light border. The clip’s start and end times appear below. Forced-colors mode hides the bars and restores the native slider.
 
 ### Command preview
 
-Ink inset on the cream builder. Values are Pulse and bold; parameter names stay Cream. One click selects the whole command, and long links wrap.
+Ink inset on the cream builder. The command is Cream, parameter names are Mist and values are bold Pulse. The timing options sit below the YouTube link. One click selects the whole command. The copy button confirms success with a checkmark until the next edit.
 
 ### Community dialog
 

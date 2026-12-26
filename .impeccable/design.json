@@ -249,7 +249,7 @@
       },
       {
         "name": "narrow-preview",
-        "value": "23rem",
+        "value": "26rem",
         "purpose": "At or below: Smaller command text."
       },
       {
@@ -288,23 +288,23 @@
       "kind": "input",
       "refersTo": "text-field",
       "description": "Labeled builder input with help text below.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-song\">YouTube link</label><input id=\"ds-song\" placeholder=\"https://youtu.be/…\" aria-describedby=\"ds-song-help\"><p id=\"ds-song-help\">Use a video under 10 minutes. No live streams.</p></div>",
-      "css": ".ds-field { padding: 1.25rem; background: var(--cream); color: var(--ink); font-family: \"Hanken Grotesk Variable\", sans-serif; } .ds-field label { display: block; margin-bottom: 0.35rem; font-weight: 800; } .ds-field input { box-sizing: border-box; width: 100%; height: 3rem; padding-inline: 0.85rem; background: #fffdf6; color: inherit; font: inherit; border: 1px solid #857c6c; border-radius: 0.5rem; } .ds-field input::placeholder { color: #56636c; } .ds-field input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } .ds-field p { margin: 0.35rem 0 0; color: #344d57; font-size: 0.95rem; line-height: 1.45; }"
+      "html": "<div class=\"ds-field\"><label for=\"ds-song\">YouTube link</label><input id=\"ds-song\" placeholder=\"Paste a YouTube link\" aria-describedby=\"ds-song-help\"><p id=\"ds-song-help\">Under 10 minutes. No live streams.</p></div>",
+      "css": ".ds-field { padding: 1.25rem; background: var(--cream); color: var(--ink); font-family: \"Hanken Grotesk Variable\", sans-serif; } .ds-field label { display: block; margin-bottom: 0.35rem; font-weight: 800; } .ds-field input { box-sizing: border-box; width: 100%; height: 3rem; padding-inline: 0.85rem; background: #fffdf6; color: inherit; font: inherit; border: 1px solid #857c6c; border-radius: 0.5rem; } .ds-field input::placeholder { color: #56636c; } .ds-field input:focus-visible { outline: 3px solid #00616c; outline-offset: 2px; } .ds-field input[aria-invalid=true] { border-color: #952913; box-shadow: inset 0 0 0 1px #952913; } .ds-field p { margin: 0.35rem 0 0; color: #344d57; font-size: 0.95rem; line-height: 1.45; }"
     },
     {
       "name": "Duration Waveform",
       "kind": "custom",
       "description": "Range input over half-second bars. Shown at 8 seconds.",
       "html": "<div class=\"ds-wave\"><svg aria-hidden=\"true\" viewBox=\"0 0 150 40\" preserveAspectRatio=\"none\"><rect class=\"ds-on\" x=\"1\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"6\" y=\"13\" width=\"3\" height=\"14\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"11\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"16\" y=\"15\" width=\"3\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"21\" y=\"11.5\" width=\"3\" height=\"17\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"26\" y=\"5\" width=\"3\" height=\"30\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"31\" y=\"1\" width=\"3\" height=\"38\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"36\" y=\"7\" width=\"3\" height=\"26\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"41\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"46\" y=\"11\" width=\"3\" height=\"18\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"51\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"56\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"61\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"66\" y=\"5\" width=\"3\" height=\"30\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"71\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect class=\"ds-on\" x=\"76\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect x=\"81\" y=\"8\" width=\"3\" height=\"24\" rx=\"1.5\"/><rect x=\"86\" y=\"3\" width=\"3\" height=\"34\" rx=\"1.5\"/><rect x=\"91\" y=\"7.5\" width=\"3\" height=\"25\" rx=\"1.5\"/><rect x=\"96\" y=\"12.5\" width=\"3\" height=\"15\" rx=\"1.5\"/><rect x=\"101\" y=\"15.5\" width=\"3\" height=\"9\" rx=\"1.5\"/><rect x=\"106\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect x=\"111\" y=\"9\" width=\"3\" height=\"22\" rx=\"1.5\"/><rect x=\"116\" y=\"14\" width=\"3\" height=\"12\" rx=\"1.5\"/><rect x=\"121\" y=\"11\" width=\"3\" height=\"18\" rx=\"1.5\"/><rect x=\"126\" y=\"7\" width=\"3\" height=\"26\" rx=\"1.5\"/><rect x=\"131\" y=\"13\" width=\"3\" height=\"14\" rx=\"1.5\"/><rect x=\"136\" y=\"15.5\" width=\"3\" height=\"9\" rx=\"1.5\"/><rect x=\"141\" y=\"12\" width=\"3\" height=\"16\" rx=\"1.5\"/><rect x=\"146\" y=\"16\" width=\"3\" height=\"8\" rx=\"1.5\"/></svg><input type=\"range\" min=\"0.5\" max=\"15\" step=\"0.5\" value=\"8\" aria-label=\"Duration\" aria-valuetext=\"8 seconds\"></div>",
-      "css": ".ds-wave { position: relative; background: var(--cream); color: var(--ink); } .ds-wave svg { position: absolute; inset: 0.25rem 0.5rem; width: calc(100% - 1rem); height: 2.5rem; pointer-events: none; fill: #b6b5a8; } .ds-wave .ds-on { fill: #006c7a; } .ds-wave input { position: relative; display: block; width: 100%; height: 3rem; margin: 0; appearance: none; background: transparent; cursor: pointer; } .ds-wave input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } .ds-wave input::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--cream); background: var(--ink); border-radius: 50%; } .ds-wave input::-moz-range-thumb { width: 0.9rem; height: 0.9rem; border: 2px solid var(--cream); background: var(--ink); border-radius: 50%; } @media (forced-colors: active) { .ds-wave svg { display: none; } .ds-wave input { appearance: auto; } }"
+      "css": ".ds-wave { position: relative; background: #fffdf6; border-radius: 0.5rem; box-shadow: inset 0 0 0 1px #857c6c; } .ds-wave svg { position: absolute; inset: 0.45rem 0.9rem; width: calc(100% - 1.8rem); height: 2.1rem; pointer-events: none; fill: #b6b5a8; } .ds-wave .ds-on { fill: #006c7a; } .ds-wave input { box-sizing: border-box; position: relative; display: block; width: 100%; height: 3rem; margin: 0; padding-inline: 0.5rem; appearance: none; background: transparent; cursor: ew-resize; } .ds-wave input:focus-visible { outline: 3px solid #00616c; outline-offset: 2px; } .ds-wave input::-webkit-slider-thumb { appearance: none; width: 0.8rem; height: 2.25rem; border: 2px solid #fffdf6; background: var(--ink); border-radius: 0.4rem; } .ds-wave input::-moz-range-thumb { box-sizing: border-box; width: 0.8rem; height: 2.25rem; border: 2px solid #fffdf6; background: var(--ink); border-radius: 0.4rem; } @media (forced-colors: active) { .ds-wave svg { display: none; } .ds-wave input { appearance: auto; } }"
     },
     {
       "name": "Command Preview",
       "kind": "custom",
       "refersTo": "command-preview",
       "description": "Selectable command with highlighted values.",
-      "html": "<div class=\"ds-command\"><code>/set song-url:<b>your-link</b> start-time:<b>0s</b> duration:<b>8</b></code></div>",
-      "css": ".ds-command { padding: 1rem 1.15rem; background: var(--ink); color: var(--cream); border-radius: 0.65rem; overflow-wrap: anywhere; user-select: all; } .ds-command code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 0.9em; } .ds-command b { color: var(--pulse); }"
+      "html": "<div class=\"ds-command\"><code><strong>/set</strong> <span>song-url:</span><b>your-link</b> <span class=\"ds-options\"><span>start-time:<b>0s</b></span> <span>duration:<b>8</b></span></span></code></div>",
+      "css": ".ds-command { container-type: inline-size; padding: 1rem 1.15rem; background: var(--ink); color: #c4dbe1; border-radius: 0.65rem; overflow-wrap: anywhere; user-select: all; } .ds-command code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 0.9em; line-height: 1.8; } .ds-command strong { color: var(--cream); } .ds-command b { color: var(--pulse); } .ds-command span, .ds-command code > b { display: inline-block; max-width: 100%; vertical-align: top; } .ds-options { box-sizing: border-box; width: 100%; } @container (min-width: 24rem) { .ds-options { padding-left: 5ch; } }"
     },
     {
       "name": "Poster Headline",
@@ -351,6 +351,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "6ff8c30604912c925113b63011d9ac7e554fce2118214cc81ceae9da6692da31"
+    "digest": "42539ded68dfd4c4c6490e238ca7155c37838f7bd7706672a007832efb10ae6c"
   }
 }

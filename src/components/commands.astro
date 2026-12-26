@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import Invite from "./invite.astro";
 ---
 
 <section id="commands" aria-labelledby="guide">
@@ -7,10 +8,12 @@ import { Icon } from "astro-icon/components";
     <h2 id="guide">Cue your song.</h2>
     <ol>
       <li>
-        <h3>Add HypeBot to your server</h3>
+        <h3>
+          <Invite inline />
+        </h3>
         <p>
-          You’ll need the Manage Server permission. Once HypeBot is in, everyone
-          can pick their own clip.
+          You’ll need the Manage Server permission. Once HypeBot’s in, everyone
+          can pick their own song.
         </p>
       </li>
       <li>
@@ -18,40 +21,47 @@ import { Icon } from "astro-icon/components";
           Type <code>/set</code> in Discord
         </h3>
         <p>
-          Choose HypeBot’s command in a text channel. Fill in{" "}
-          <code>song-url</code>, <code>start-time</code> and{" "}
-          <code>duration</code>, then send it.
+          In a text channel, choose HypeBot’s command. Fill in the YouTube link,
+          start time and duration, then send it.
         </p>
       </li>
       <li>
         <h3>Join a voice channel</h3>
         <p>
-          Already in voice? Leave and rejoin to hear your entrance. Switching
-          channels won’t trigger it.
+          Already in voice? Leave and rejoin. Switching channels won’t play your
+          clip.
         </p>
       </li>
     </ol>
     <p>
-      Run <code>/set</code> again to change your song. Use <code>/clear</code>{" "}
-      to delete your clip from that server.
+      Use <code>/set</code> again to change your song or <code>/clear</code> to
+      remove it.
     </p>
   </div>
 
-  <form id="builder" autocomplete="off" aria-labelledby="builder-title">
+  <form
+    id="builder"
+    autocomplete="off"
+    aria-labelledby="builder-title"
+    novalidate
+  >
     <h3 id="builder-title">
-      Build your <code>/set</code> command
+      Your <code>/set</code> command
     </h3>
     <label for="song">YouTube link</label>
-    <input
-      id="song"
-      placeholder="https://youtu.be/…"
-      required
-      inputmode="url"
-      autocapitalize="off"
-      spellcheck="false"
-      aria-describedby="song-help song-error"
-    />
-    <p id="song-help">Use a video under 10 minutes. No live streams.</p>
+    <div class="link-field">
+      <Icon name="bx:bxl-youtube" size={25} aria-hidden="true" />
+      <input
+        id="song"
+        placeholder="Paste a YouTube link"
+        required
+        inputmode="url"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-describedby="song-help song-error"
+      />
+    </div>
+    <p id="song-help">Under 10 minutes. No live streams.</p>
     <p id="song-error" class="error" role="alert"></p>
 
     <div class="timing">
@@ -66,13 +76,14 @@ import { Icon } from "astro-icon/components";
           autocapitalize="off"
           aria-describedby="start-help start-error"
         />
+        <p id="start-help">Try 1:30 or 90s</p>
       </div>
       <div>
-        <div class="flex items-baseline justify-between">
+        <div class="duration-label">
           <label for="duration">Duration</label>
-          <output for="duration" aria-hidden="true">
-            8s
-          </output>
+          <span aria-hidden="true">
+            <output for="duration">8s</output> / 15s
+          </span>
         </div>
         <div class="wave">
           <svg
@@ -100,34 +111,37 @@ import { Icon } from "astro-icon/components";
             step="0.5"
             max="15"
             value="8"
-            aria-describedby="duration-help"
+            aria-describedby="clip-range"
           />
         </div>
+        <p id="clip-range">0:00 to 0:08</p>
       </div>
     </div>
-    <p>
-      <span id="start-help">
-        Try <code>45s</code> or <code>1m30s</code>.
-      </span>{" "}
-      <span id="duration-help">Play up to 15 seconds.</span>
-    </p>
     <p id="start-error" class="error" role="alert"></p>
 
     <div class="preview">
       <code id="command">
-        /set <span>song-url:</span>
+        <strong>/set</strong> <span>song-url:</span>
         <b>your-link</b>{" "}
-        <span>
-          start-time:<b>0s</b>
-        </span>{" "}
-        <span>
-          duration:<b>8</b>
+        <span class="options">
+          <span>
+            start-time:<b>0s</b>
+          </span>{" "}
+          <span>
+            duration:<b>8</b>
+          </span>
         </span>
       </code>
     </div>
     <button type="submit" class="action w-full">
-      <Icon name="bx:copy" aria-hidden="true" size={21} />
-      Copy command
+      <span class="copy">
+        <Icon name="bx:copy" aria-hidden="true" size={21} />
+        Copy command
+      </span>
+      <span class="copied">
+        <Icon name="bx:check" aria-hidden="true" size={24} />
+        Copied!
+      </span>
     </button>
     <p role="status">Choose /set in Discord and enter these values.</p>
   </form>
@@ -142,6 +156,7 @@ import { Icon } from "astro-icon/components";
   const [urlValue, startValue, lengthValue] = command.querySelectorAll("b");
   const status = form.querySelector<HTMLElement>('[role="status"]')!;
   const hint = status.textContent!;
+  const clipRange = form.querySelector<HTMLElement>("#clip-range")!;
   const bars = form.querySelectorAll(".wave rect");
 
   function videoLink(input: string) {
@@ -174,21 +189,26 @@ import { Icon } from "astro-icon/components";
     }
   }
 
-  // Discord expects duration units, while YouTube also uses seconds and m:ss.
+  // Keep the Discord value and the preview times in sync.
   function timestamp(input: string) {
     const cue = input.trim().toLowerCase();
     const clock = cue.match(/^(\d+):([0-5]\d)$/);
     const units = cue.match(/^(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?$/);
-    if (/^\d+(\.\d+)?$/.test(cue)) return Number(cue) < 600 ? `${cue}s` : null;
-    if (clock && Number(clock[1]) < 10)
-      return `${Number(clock[1])}m${Number(clock[2])}s`;
-    if (
-      cue &&
-      units &&
-      Number(units[1] ?? 0) * 60 + Number(units[2] ?? 0) < 600
-    )
-      return cue;
-    return null;
+    if (/^\d+(\.\d+)?$/.test(cue) && Number(cue) < 600)
+      return { value: `${cue}s`, seconds: Number(cue) };
+    if (!cue || (!clock && !units)) return;
+    const minutes = Number(clock?.[1] ?? units?.[1] ?? 0);
+    const rest = Number(clock?.[2] ?? units?.[2] ?? 0);
+    const seconds = minutes * 60 + rest;
+    if (seconds < 600)
+      return { value: clock ? `${minutes}m${rest}s` : cue, seconds };
+  }
+
+  function clockTime(seconds: number) {
+    const rounded = Number(seconds.toFixed(9));
+    const minutes = Math.floor(rounded / 60);
+    const rest = Number((rounded % 60).toFixed(9));
+    return `${minutes}:${rest < 10 ? "0" : ""}${rest}`;
   }
 
   function showError(input: HTMLInputElement) {
@@ -196,34 +216,40 @@ import { Icon } from "astro-icon/components";
     input.setAttribute("aria-invalid", String(!input.validity.valid));
     message.textContent = input.validationMessage;
   }
-  for (const input of [song, start]) {
-    input.addEventListener("blur", () => showError(input));
-    input.addEventListener("invalid", () => showError(input));
+  const fields = [song, start];
+  for (const input of fields) {
+    input.addEventListener("blur", () => {
+      if (input.value) showError(input);
+    });
   }
 
   let customStart = false;
   function update(event?: Event) {
+    form.classList.remove("has-copy");
     if (status.textContent !== hint) status.textContent = hint;
     const video = videoLink(song.value.trim());
     if (event?.target === start) customStart = true;
     if (event?.target === song && !customStart) {
-      start.value = video?.time ? (timestamp(video.time) ?? video.time) : "0s";
+      start.value = video?.time
+        ? (timestamp(video.time)?.value ?? video.time)
+        : "0s";
     }
     const cue = timestamp(start.value);
-    song.setCustomValidity(
-      song.value && !video ? "Paste a link to a YouTube video." : "",
-    );
+    song.setCustomValidity(video ? "" : "Paste a link to a YouTube video.");
     start.setCustomValidity(
-      cue ? "" : "Enter a time under 10 minutes, like 45s or 1m30s.",
+      cue ? "" : "Use a start time under 10 minutes, like 1:30 or 90s.",
     );
-    for (const input of [song, start]) {
+    for (const input of fields) {
       if (input.getAttribute("aria-invalid") === "true") showError(input);
     }
     urlValue.textContent = video?.link ?? "your-link";
-    startValue.textContent = cue ?? "…";
+    startValue.textContent = cue?.value ?? "…";
     lengthValue.textContent = duration.value;
     form.querySelector("output")!.value = `${duration.value}s`;
     const length = duration.valueAsNumber;
+    clipRange.textContent = cue
+      ? `${clockTime(cue.seconds)} to ${clockTime(cue.seconds + length)}`
+      : "";
     duration.setAttribute(
       "aria-valuetext",
       `${length} ${length === 1 ? "second" : "seconds"}`,
@@ -235,10 +261,19 @@ import { Icon } from "astro-icon/components";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    fields.forEach(showError);
+    const invalid = fields.find((input) => !input.validity.valid);
+    if (invalid) return invalid.focus();
+    const text = command.textContent!.trim();
     try {
-      await navigator.clipboard.writeText(command.textContent!.trim());
-      status.textContent = "Copied! Use these values with /set in Discord.";
+      await navigator.clipboard.writeText(text);
+      if (command.textContent!.trim() !== text) return;
+      form.classList.add("has-copy");
+      status.textContent =
+        "Now choose HypeBot’s /set in Discord and enter each value.";
     } catch {
+      if (command.textContent!.trim() !== text) return;
+      form.classList.remove("has-copy");
       window.getSelection()?.selectAllChildren(command);
       status.textContent = "Copy the highlighted command manually.";
     }
@@ -256,26 +291,37 @@ import { Icon } from "astro-icon/components";
     padding-block: clamp(3.5rem, 7.4vw, 8rem);
   }
   h2 {
+    width: fit-content;
     font: 400 clamp(3rem, 5.6vw, 5rem)/1.1 var(--display);
     text-transform: uppercase;
     transform: skewX(-7deg);
   }
   ol {
     counter-reset: step;
-    margin-block: 2rem;
+    margin-block: clamp(1.75rem, 3vw, 2.75rem);
   }
   li {
     position: relative;
-    padding-left: 3rem;
-    margin-bottom: 1.6rem;
+    padding-left: 3.5rem;
     counter-increment: step;
+  }
+  li:not(:last-child) {
+    padding-bottom: 1.8rem;
+  }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 3.25rem auto 0.75rem 1rem;
+    border-left: 2px dotted #446174;
   }
   li::before {
     content: counter(step);
     position: absolute;
     left: 0;
+    width: 2rem;
+    text-align: center;
     color: var(--sun);
-    font: 2rem/1.1 var(--display);
+    font: 2.4rem/1.1 var(--display);
     transform: skewX(-7deg);
   }
   h3 {
@@ -290,9 +336,13 @@ import { Icon } from "astro-icon/components";
   .instructions p {
     font-size: 1.1rem;
     color: #c4dbe1;
+    text-wrap: pretty;
   }
   .instructions code {
     color: var(--pulse);
+  }
+  .instructions :global(a svg) {
+    color: var(--sun);
   }
   .instructions > p {
     border-top: 1px solid #355266;
@@ -309,7 +359,11 @@ import { Icon } from "astro-icon/components";
     min-width: 0;
   }
   form h3 {
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    line-height: 1.2;
+  }
+  form h3 code {
+    color: #00616c;
   }
   form p {
     color: #344d57;
@@ -321,6 +375,14 @@ import { Icon } from "astro-icon/components";
   .error {
     color: #952913;
     font-weight: 700;
+  }
+  input:not([type="range"])[aria-invalid="true"] {
+    border-color: #952913;
+    box-shadow: inset 0 0 0 1px #952913;
+  }
+  input:focus-visible {
+    outline: 3px solid #00616c;
+    outline-offset: 2px;
   }
   label {
     display: block;
@@ -341,14 +403,49 @@ import { Icon } from "astro-icon/components";
   input::placeholder {
     color: #56636c;
   }
+  .link-field {
+    position: relative;
+  }
+  .link-field :global(svg) {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: #b52d1a;
+    pointer-events: none;
+  }
+  #song {
+    padding-left: 3rem;
+  }
+  #start {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+  .duration-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem;
+    color: #344d57;
+  }
+  .duration-label label {
+    color: var(--ink);
+  }
+  .duration-label span {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
   .wave {
     position: relative;
+    background: #fffdf6;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 1px #857c6c;
   }
   .wave svg {
     position: absolute;
-    inset: 0.25rem 0.5rem;
-    width: calc(100% - 1rem);
-    height: 2.5rem;
+    inset: 0.45rem 0.9rem;
+    width: calc(100% - 1.8rem);
+    height: 2.1rem;
     pointer-events: none;
     fill: #b6b5a8;
   }
@@ -359,22 +456,26 @@ import { Icon } from "astro-icon/components";
     position: relative;
     display: block;
     appearance: none;
-    cursor: pointer;
+    padding-inline: 0.5rem;
+    cursor: ew-resize;
+    background: transparent;
+    border-radius: 0.5rem;
   }
   input[type="range"]::-webkit-slider-thumb {
     appearance: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    border: 2px solid var(--cream);
+    width: 0.8rem;
+    height: 2.25rem;
+    border: 2px solid #fffdf6;
     background: var(--ink);
-    border-radius: 50%;
+    border-radius: 0.4rem;
   }
   input[type="range"]::-moz-range-thumb {
-    width: 0.9rem;
-    height: 0.9rem;
-    border: 2px solid var(--cream);
+    box-sizing: border-box;
+    width: 0.8rem;
+    height: 2.25rem;
+    border: 2px solid #fffdf6;
     background: var(--ink);
-    border-radius: 50%;
+    border-radius: 0.4rem;
   }
   @media (forced-colors: active) {
     .wave svg {
@@ -386,34 +487,69 @@ import { Icon } from "astro-icon/components";
   }
   .timing {
     display: grid;
-    grid-template-columns: 1fr 1.7fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(6.15rem, 1fr) minmax(0, 1.85fr);
+    gap: clamp(0.75rem, 1.6vw, 1.5rem);
   }
-  output {
+  output,
+  #clip-range {
     font-variant-numeric: tabular-nums;
     color: #00616c;
+    font-weight: 800;
+  }
+  output {
+    font-size: 1rem;
+  }
+  #clip-range {
+    overflow-wrap: anywhere;
+    min-height: 1.45em;
   }
   .preview {
+    container-type: inline-size;
     padding: 1rem 1.15rem;
     border-radius: 0.65rem;
     margin: 1.4rem 0 1rem;
     background: var(--ink);
-    color: var(--cream);
+    color: #c4dbe1;
     overflow-wrap: anywhere;
     user-select: all;
+  }
+  #command {
+    line-height: 1.8;
+  }
+  #command strong {
+    color: var(--cream);
+  }
+  #command span,
+  #command > b {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+  }
+  .options {
+    width: 100%;
+  }
+  @container (min-width: 24rem) {
+    .options {
+      padding-left: 5ch;
+    }
   }
   .preview b {
     color: var(--pulse);
   }
-  .preview span {
-    white-space: nowrap;
-  }
-  .preview code > b {
-    display: inline-block;
-    max-width: 100%;
-  }
   .action {
     box-shadow: none;
+  }
+  .action span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  .action .copied,
+  .has-copy .copy {
+    display: none;
+  }
+  .has-copy .copied {
+    display: inline-flex;
   }
   .action:focus-visible {
     outline-color: var(--ink);
@@ -434,19 +570,22 @@ import { Icon } from "astro-icon/components";
     section {
       width: 91%;
     }
-    .timing {
-      gap: 1rem;
-    }
     li {
-      padding-left: 2.25rem;
+      padding-left: 2.85rem;
+    }
+    .timing p {
+      font-size: 0.875rem;
     }
   }
-  @media (max-width: 23rem) {
+  @media (max-width: 26rem) {
     .preview {
-      padding-inline: 0.65rem;
+      padding: 0.75rem;
     }
-    .preview code {
+    #command {
       font-size: 0.82rem;
+    }
+    .duration-label span {
+      font-size: 0.8rem;
     }
   }
 </style>

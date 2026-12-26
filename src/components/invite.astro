@@ -1,13 +1,28 @@
 ---
 import { Icon } from "astro-icon/components";
+
+interface Props {
+  inline?: boolean;
+}
+
+const { inline = false } = Astro.props;
 ---
 
 <a
-  class="action"
+  class={inline ? "inline-flex items-center gap-1 align-top" : "action"}
   href="https://discord.com/api/oauth2/authorize?client_id=994803132259381291&permissions=277028883456&scope=bot"
   rel="noopener noreferrer"
   target="_blank"
 >
-  <Icon name="bx:bxl-discord-alt" size={26} aria-hidden="true" />
-  Add to Discord
+  {inline ? (
+    <>
+      Invite HypeBot
+      <Icon name="bx:link-external" size={18} aria-hidden="true" />
+    </>
+  ) : (
+    <>
+      <Icon name="bx:bxl-discord-alt" size={26} aria-hidden="true" />
+      Add to Discord
+    </>
+  )}
 </a>
