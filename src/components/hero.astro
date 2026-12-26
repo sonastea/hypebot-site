@@ -44,15 +44,14 @@ import Container from "./container.astro";
         loading="eager"
       />
       <div>
-        <div
-          class="text-white text-lg md:text-2xl mt-6 mb-4 flex flex-wrap flex-col place-items-center md:flex-row md:justify-center w-full"
-        >
+        <div class="text-white text-lg md:text-2xl mt-6 mb-4 flex flex-wrap flex-col place-items-center md:flex-row md:justify-center w-full">
           <a
             class="shadow-sm mb-3 md:mb-0 md:mr-2 hover:text-primary hover:brightness-110 flex p-1 px-4 bg-secondary rounded-full items-center justify-center whitespace-nowrap"
             href="https://discord.com/api/oauth2/authorize?client_id=994803132259381291&permissions=277028883456&scope=bot"
             rel="noopener"
             target="_blank"
-            ><Icon class="w-5 h-5 md:w-8 md:h-8 mr-2" name="bx:bxs-bot" />
+          >
+            <Icon class="w-5 h-5 md:w-8 md:h-8 mr-2" name="bx:bxs-bot" />
             <span>Add to server</span>
           </a>
           <a
@@ -60,7 +59,8 @@ import Container from "./container.astro";
             href="https://discord.com/invite/y5XaQCbGXR"
             rel="noopener"
             target="_blank"
-            ><Icon
+          >
+            <Icon
               class="w-5 h-5 md:w-8 md:h-8 mr-2"
               name="bx:bxl-discord-alt"
             />
@@ -69,8 +69,8 @@ import Container from "./container.astro";
         </div>
       </div>
       <p class="text-primary_text text-center">
-        HypeBot is in <b class="text-accent" id="s-servers"></b> servers and played
-        for <b class="text-accent" id="s-users"></b> users
+        HypeBot is in <b class="text-accent" id="s-servers"></b> servers and
+        played for <b class="text-accent" id="s-users"></b> users
       </p>
     </div>
     <div class="mt-6 lg:m-0 lg:self-start">

@@ -1,12 +1,14 @@
-FROM node:lts-alpine AS build
+FROM node:26-alpine AS build
 
 ENV PUBLIC_HYPEAPI="https://hypebot.dev"
 
 WORKDIR /app
-RUN npm install -g pnpm@9.7.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install -g --allow-scripts=pnpm "$(node -p 'require("./package.json").packageManager')"
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm i && pnpm build
+RUN pnpm build
 
-FROM httpd:2.4.62 AS runtime
+FROM httpd:2.4.72 AS runtime
 COPY --from=build /app/dist /usr/local/apache2/htdocs/
 EXPOSE 80

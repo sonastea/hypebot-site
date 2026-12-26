@@ -39,16 +39,18 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+Use Node.js 26 LTS, as in CI and Docker, and the pnpm version pinned in
+`package.json`. Run these commands from the project root:
 
 | Command                | Action                                           |
 | :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+| `pnpm install --frozen-lockfile` | Install the locked dependencies        |
+| `pnpm dev`             | Start the dev server at `localhost:3000`         |
+| `pnpm lint-eslint`     | Lint the source files                            |
+| `pnpm prettier-check`  | Check formatting                                 |
+| `pnpm astro check`     | Check Astro and TypeScript diagnostics           |
+| `pnpm build`           | Build the production site in `./dist/`           |
+| `pnpm preview`         | Preview the production build locally             |
 
 ## 👀 Want to learn more?
 
