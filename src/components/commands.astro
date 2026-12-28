@@ -1,69 +1,51 @@
 ---
 import { Icon } from "astro-icon/components";
-import Invite from "./invite.astro";
 ---
 
-<section id="commands" aria-labelledby="guide">
-  <div class="instructions">
-    <h2 id="guide">Cue your song.</h2>
-    <ol>
-      <li>
-        <h3>
-          <Invite inline />
-        </h3>
-        <p>
-          You’ll need the Manage Server permission. Once HypeBot’s in, everyone
-          can pick their own song, with a different one in each server.
-        </p>
-      </li>
-      <li>
-        <h3>
-          Type <code>/set</code> in Discord
-        </h3>
-        <p>
-          In a text channel, choose HypeBot’s command. Fill in the YouTube link,
-          start time and duration, then send it.
-        </p>
-      </li>
-      <li>
-        <h3>Join a voice channel</h3>
-        <p>
-          Already in voice? Leave and rejoin. Switching channels won’t play your
-          clip.
-        </p>
-      </li>
-    </ol>
+<section id="commands" class="marks" aria-labelledby="cue-title">
+  <header>
+    <h2 id="cue-title">Pick your moment.</h2>
     <p>
-      <code>/clear</code> removes your song.
+      Paste a YouTube link. Set where it starts and how long you hold the room.
+      Then copy the command into Discord.
     </p>
-  </div>
+  </header>
 
   <form
     id="builder"
+    class="panel"
     autocomplete="off"
     aria-labelledby="builder-title"
     novalidate
   >
-    <h3 id="builder-title">
-      Your <code>/set</code> command
-    </h3>
-    <label for="song">YouTube link</label>
-    <div class="link-field">
-      <Icon name="bx:bxl-youtube" size={25} aria-hidden="true" />
-      <input
-        id="song"
-        placeholder="Paste a YouTube link"
-        required
-        inputmode="url"
-        autocapitalize="off"
-        spellcheck="false"
-        aria-describedby="song-help song-error"
-      />
+    <div class="faceplate">
+      <h3 id="builder-title">
+        Your <code>/set</code> command
+      </h3>
+      <p class="tally mono">
+        <span class="lamp"></span>
+        <span id="tally">Waiting for a link</span>
+      </p>
     </div>
-    <p id="song-help">Under 10 minutes. No live streams.</p>
-    <p id="song-error" class="error" role="alert"></p>
 
-    <div class="timing">
+    <div class="inputs">
+      <div>
+        <label for="song">YouTube link</label>
+        <div class="link-field">
+          <Icon name="bx:bxl-youtube" size={25} aria-hidden="true" />
+          <input
+            id="song"
+            placeholder="YouTube URL"
+            required
+            inputmode="url"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="song-help song-error"
+          />
+        </div>
+        <p id="song-help">Under 10 minutes. No live streams.</p>
+        <p id="song-error" class="error" role="alert"></p>
+      </div>
       <div>
         <label for="start">Start time</label>
         <input
@@ -76,30 +58,43 @@ import Invite from "./invite.astro";
           aria-describedby="start-help start-error"
         />
         <p id="start-help">Try 1:30 or 90s</p>
+        <p id="start-error" class="error" role="alert"></p>
       </div>
-      <div>
+    </div>
+
+    <div class="timing">
+      <div class="length">
         <div class="duration-label">
           <label for="duration">Duration</label>
           <span aria-hidden="true">
             <output for="duration">8s</output> / 15s
           </span>
         </div>
+        <div class="switch" role="group" aria-label="Duration presets">
+          <button type="button" data-length="8" aria-pressed="true">
+            8s
+          </button>
+          <button type="button" data-length="15" aria-pressed="false">
+            15s
+          </button>
+        </div>
+      </div>
+      <div class="timeline">
+        <p id="clip-range" class="mono">
+          0:00 to 0:08
+        </p>
         <div class="wave">
           <svg
             aria-hidden="true"
-            viewBox="0 0 150 40"
+            viewBox="0 0 300 48"
             preserveAspectRatio="none"
           >
-            {[
-              8, 14, 22, 10, 17, 30, 38, 26, 12, 18, 8, 12, 22, 30, 16, 12, 24,
-              34, 25, 15, 9, 16, 22, 12, 18, 26, 14, 9, 16, 8,
-            ].map((height, i) => (
+            {Array.from({ length: 30 }, (_, i) => (
               <rect
-                x={i * 5 + 1}
-                y={20 - height / 2}
-                width="3"
-                height={height}
-                rx="1.5"
+                x={i * 10 + 1}
+                y={i % 2 ? 11 : 5}
+                width="8"
+                height={i % 2 ? 26 : 38}
               />
             ))}
           </svg>
@@ -113,35 +108,40 @@ import Invite from "./invite.astro";
             aria-describedby="clip-range"
           />
         </div>
-        <p id="clip-range">0:00 to 0:08</p>
+        <div class="ruler mono" aria-hidden="true">
+          {[0, 5, 10, 15].map((second) => (
+            <span>{second}s</span>
+          ))}
+        </div>
       </div>
     </div>
-    <p id="start-error" class="error" role="alert"></p>
 
-    <div class="preview">
-      <code id="command">
-        <strong>/set</strong>{" "}
-        <span>
-          song-url:<b>your-link</b>
-        </span>{" "}
-        <span>
-          start-time:<b>0s</b>
-        </span>{" "}
-        <span>
-          duration:<b>8</b>
+    <div class="output">
+      <div class="preview">
+        <code id="command">
+          <strong>/set</strong>{" "}
+          <span>
+            song-url:<b>your-link</b>
+          </span>{" "}
+          <span>
+            start-time:<b>0s</b>
+          </span>{" "}
+          <span>
+            duration:<b>8</b>
+          </span>
+        </code>
+      </div>
+      <button type="submit" class="action">
+        <span class="copy">
+          <Icon name="bx:copy" aria-hidden="true" size={21} />
+          Copy command
         </span>
-      </code>
+        <span class="copied">
+          <Icon name="bx:check" aria-hidden="true" size={24} />
+          Copied!
+        </span>
+      </button>
     </div>
-    <button type="submit" class="action w-full">
-      <span class="copy">
-        <Icon name="bx:copy" aria-hidden="true" size={21} />
-        Copy command
-      </span>
-      <span class="copied">
-        <Icon name="bx:check" aria-hidden="true" size={24} />
-        Copied!
-      </span>
-    </button>
     <p role="status"></p>
   </form>
 </section>
@@ -156,6 +156,8 @@ import Invite from "./invite.astro";
   const status = form.querySelector<HTMLElement>('[role="status"]')!;
   const clipRange = form.querySelector<HTMLElement>("#clip-range")!;
   const bars = form.querySelectorAll(".wave rect");
+  const tally = form.querySelector<HTMLElement>("#tally")!;
+  const lengths = form.querySelectorAll<HTMLButtonElement>("[data-length]");
 
   function videoLink(input: string) {
     try {
@@ -253,8 +255,26 @@ import Invite from "./invite.astro";
       `${length} ${length === 1 ? "second" : "seconds"}`,
     );
     bars.forEach((bar, i) => bar.classList.toggle("active", i < length * 2));
+    for (const key of lengths) {
+      key.setAttribute(
+        "aria-pressed",
+        String(Number(key.dataset.length) === length),
+      );
+    }
+    form.classList.toggle("is-ready", Boolean(video && cue));
+    tally.textContent = !video
+      ? "Waiting for a link"
+      : cue
+        ? "Cue ready"
+        : "Check the start time";
   }
   form.addEventListener("input", update);
+  for (const key of lengths) {
+    key.addEventListener("click", () => {
+      duration.value = key.dataset.length!;
+      update();
+    });
+  }
   update();
 
   form.addEventListener("submit", async (event) => {
@@ -277,260 +297,338 @@ import Invite from "./invite.astro";
     }
   });
 </script>
-
 <style>
   section {
+    padding: clamp(1.75rem, 3.4vw, 3rem) var(--gutter) clamp(2.25rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  header {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(2rem, 7vw, 7rem);
-    align-items: start;
-    width: min(88%, 80rem);
-    margin: auto;
-    padding-block: clamp(3.5rem, 7.4vw, 8rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin-bottom: clamp(1.25rem, 2.2vw, 2rem);
   }
   h2 {
-    width: fit-content;
-    font: 400 clamp(3rem, 5.6vw, 5rem)/1.1 var(--display);
+    font: 400 clamp(2.5rem, 4.6vw, 4.25rem) / 1.1 var(--display);
+    letter-spacing: -0.01em;
     text-transform: uppercase;
-    transform: skewX(-7deg);
+    text-wrap: balance;
   }
-  ol {
-    counter-reset: step;
-    margin-block: clamp(1.75rem, 3vw, 2.75rem);
-  }
-  li {
-    position: relative;
-    padding-left: 3.5rem;
-    counter-increment: step;
-  }
-  li:not(:last-child) {
-    padding-bottom: 1.8rem;
-  }
-  li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    inset: 3.25rem auto 0.75rem 1rem;
-    border-left: 2px dotted #446174;
-  }
-  li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    width: 2rem;
-    text-align: center;
-    color: var(--sun);
-    font: 2.4rem/1.1 var(--display);
-    transform: skewX(-7deg);
-  }
-  h3 {
-    font-size: 1.3rem;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-  }
-  p {
-    line-height: 1.45;
-    margin-top: 0.35rem;
-  }
-  .instructions p {
-    font-size: 1.1rem;
-    color: #c4dbe1;
+  header p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
     text-wrap: pretty;
   }
-  .instructions code {
-    color: var(--pulse);
-  }
-  .instructions :global(a svg) {
-    color: var(--sun);
-  }
-  .instructions > p {
-    border-top: 1px solid #355266;
-    padding-top: 1.3rem;
-  }
-  code {
-    font-size: 0.9em;
-  }
   form {
-    color: var(--ink);
-    background: var(--cream);
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    border-radius: 1rem;
-    min-width: 0;
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 8%),
+      0 6px 0 #050607;
   }
-  form h3 {
-    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
-    line-height: 1.2;
+  .faceplate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem var(--gutter);
+    border-bottom: 1px solid var(--line);
   }
-  form h3 code {
-    color: #00616c;
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
-  form p {
-    color: #344d57;
+  h3 code {
+    font-size: 0.92em;
+  }
+  .tally {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .inputs,
+  .timing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .timing {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .inputs > div,
+  .timing > div {
+    padding: 1.5rem var(--gutter);
+  }
+  .inputs > div + div,
+  .timing > div + div {
+    border-left: 1px solid var(--line);
+  }
+  label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-weight: 600;
+  }
+  .inputs p {
+    margin-top: 0.55rem;
+    color: var(--muted);
     font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .inputs .error {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .error::before {
+    content: "! ";
+    font-family: var(--mono);
   }
   .error:empty {
     display: none;
   }
-  .error {
-    color: #952913;
-    font-weight: 700;
+  input:not([type="range"]) {
+    width: 100%;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    background: var(--recess);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    box-shadow: inset 0 2px 5px #000;
+    font: 500 1rem var(--mono);
+    font-variant-ligatures: none;
   }
   input:not([type="range"])[aria-invalid="true"] {
-    border-color: #952913;
-    box-shadow: inset 0 0 0 1px #952913;
-  }
-  input:focus-visible {
-    outline: 3px solid #00616c;
-    outline-offset: 2px;
-  }
-  label {
-    display: block;
-    font-weight: 800;
-    margin: 1.25rem 0 0.35rem;
-  }
-  input {
-    width: 100%;
-    height: 3rem;
-    accent-color: #006c7a;
-  }
-  input:not([type="range"]) {
-    background: #fffdf6;
-    border: 1px solid #857c6c;
-    padding-inline: 0.85rem;
-    border-radius: 0.5rem;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
   }
   input::placeholder {
-    color: #56636c;
+    color: var(--muted);
+  }
+  input:focus-visible {
+    outline-offset: 2px;
   }
   .link-field {
     position: relative;
   }
   .link-field :global(svg) {
     position: absolute;
-    left: 0.85rem;
+    left: 1rem;
     top: 50%;
     translate: 0 -50%;
-    color: #b52d1a;
+    color: var(--muted);
     pointer-events: none;
   }
   #song {
-    padding-left: 3rem;
-  }
-  #start {
-    font-variant-numeric: tabular-nums;
-    font-weight: 650;
+    padding-left: 3.25rem;
   }
   .duration-label {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.3rem;
-    color: #344d57;
-  }
-  .duration-label label {
-    color: var(--ink);
   }
   .duration-label span {
-    white-space: nowrap;
-    font-size: 0.9rem;
+    color: var(--muted);
+    font: 500 0.9rem var(--mono);
+  }
+  output {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Two interlocked keys. The chosen one stays down with its lamp lit. */
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 5px 5px 9px;
+    background: var(--recess);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    box-shadow: inset 0 2px 6px #000;
+  }
+  .switch button {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0 0.75rem;
+    background: #30333b;
+    border: 1px solid var(--edge);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 22%),
+      0 5px 0 #1d1f24;
+    font: 700 1.2rem/1 var(--mono);
+  }
+  .switch button::before {
+    content: "";
+    width: 1.6rem;
+    height: 4px;
+    border-radius: 1px;
+    background: #0d0e11;
+  }
+  .switch button:hover {
+    background: #393d46;
+  }
+  .switch button:active,
+  .switch button[aria-pressed="true"] {
+    transform: translateY(4px);
+    background: #22252b;
+    border-color: var(--muted);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 60%),
+      0 1px 0 #1d1f24;
+  }
+  .switch button:focus-visible {
+    z-index: 1;
+    outline-offset: 2px;
+  }
+  .switch button[aria-pressed="true"]::before {
+    background: var(--signal);
+    box-shadow: 0 0 0.6rem rgb(255 85 0 / 80%);
+  }
+
+  .timeline {
+    --inset: 1.25rem;
+    --thumb: 0.9rem;
+    --track: calc(100% - 2 * var(--inset));
+  }
+  #clip-range {
+    min-height: 1.2em;
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
   }
   .wave {
     position: relative;
-    background: #fffdf6;
-    border-radius: 0.5rem;
-    box-shadow: inset 0 0 0 1px #857c6c;
+    height: 5rem;
+    background: var(--recess);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    box-shadow: inset 0 2px 6px #000;
   }
+  .wave:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  /* Thirty half-second segments, taller on each whole second. */
   .wave svg {
     position: absolute;
-    inset: 0.45rem 0.9rem;
-    width: calc(100% - 1.8rem);
-    height: 2.1rem;
+    inset: 0.6rem var(--inset);
+    width: var(--track);
+    height: calc(100% - 1.2rem);
+    fill: var(--edge);
     pointer-events: none;
-    fill: #b6b5a8;
   }
   .wave .active {
-    fill: #006c7a;
+    fill: var(--signal);
   }
+  /* The range starts at half a second, one bar in. Offsetting the input by
+     that bar keeps the thumb on the edge of the lit bars. */
   input[type="range"] {
-    position: relative;
-    display: block;
+    position: absolute;
+    left: calc(var(--inset) + var(--track) / 30 - var(--thumb) / 2);
+    width: calc(var(--track) * 29 / 30 + var(--thumb));
+    height: 100%;
     appearance: none;
-    padding-inline: 0.5rem;
-    cursor: ew-resize;
     background: transparent;
-    border-radius: 0.5rem;
+    cursor: ew-resize;
+    outline: none;
   }
   input[type="range"]::-webkit-slider-thumb {
     appearance: none;
-    width: 0.8rem;
-    height: 2.25rem;
-    border: 2px solid #fffdf6;
+    width: var(--thumb);
+    height: 4.6rem;
+    border: 3px solid var(--recess);
     background: var(--ink);
-    border-radius: 0.4rem;
+    border-radius: 4px;
   }
   input[type="range"]::-moz-range-thumb {
     box-sizing: border-box;
-    width: 0.8rem;
-    height: 2.25rem;
-    border: 2px solid #fffdf6;
+    width: var(--thumb);
+    height: 4.6rem;
+    border: 3px solid var(--recess);
     background: var(--ink);
-    border-radius: 0.4rem;
+    border-radius: 4px;
   }
-  @media (forced-colors: active) {
-    .wave svg {
-      display: none;
-    }
-    input[type="range"] {
-      appearance: auto;
-    }
+  .ruler {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.4rem var(--inset) 0;
+    color: var(--muted);
+    font-size: 0.8rem;
   }
-  .timing {
+  /* Zero-width marks keep each label centered on its second. */
+  .ruler span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 0;
+  }
+  .ruler span::before {
+    content: "";
+    height: 0.5rem;
+    margin-bottom: 0.15rem;
+    border-left: 1px solid var(--muted);
+  }
+
+  .output {
     display: grid;
-    grid-template-columns: minmax(6.15rem, 1fr) minmax(0, 1.85fr);
-    gap: clamp(0.75rem, 1.6vw, 1.5rem);
-  }
-  output,
-  #clip-range {
-    font-variant-numeric: tabular-nums;
-    color: #00616c;
-    font-weight: 800;
-  }
-  output {
-    font-size: 1rem;
-  }
-  #clip-range {
-    overflow-wrap: anywhere;
-    min-height: 1.45em;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    padding: 1.5rem var(--gutter);
   }
   .preview {
-    padding: 0.8rem 1rem;
-    border-radius: 0.65rem;
-    margin: 1.4rem 0 1rem;
-    background: var(--ink);
-    color: #c4dbe1;
+    display: flex;
+    align-items: center;
+    min-height: 5rem;
+    padding: 0.75rem 1.25rem;
+    /* Horizontal scan rows, like a character display. */
+    background: repeating-linear-gradient(#1d1c1a 0 2px, #181715 2px 4px);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 3px 10px #000,
+      0 0 0 1px var(--line);
     overflow-wrap: anywhere;
     user-select: all;
   }
+  #command {
+    width: 100%;
+    min-width: 0;
+    text-wrap: balance;
+    color: var(--muted);
+    font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+    line-height: 1.6;
+  }
+  #command strong,
+  #command b {
+    color: var(--ink);
+    font-weight: 700;
+  }
   #command strong {
-    color: var(--cream);
-    margin-right: 0.2rem;
+    margin-right: 0.35rem;
+  }
+  .is-ready #command strong,
+  .is-ready #command b {
+    color: var(--signal);
+    text-shadow: 0 0 0.6em rgb(255 85 0 / 50%);
   }
   /* Inline blocks keep a manual selection on one line when it is copied. */
   #command span {
     display: inline-block;
     max-width: 100%;
-    margin-block: 0.2rem;
-    padding: 0.2rem 0.55rem;
-    border-radius: 0.35rem;
-    background: #1b3a52;
-    vertical-align: middle;
+    margin-right: 0.35rem;
   }
-  .preview b {
-    display: inline-block;
-    max-width: 100%;
-    color: var(--pulse);
-  }
-  .action {
-    box-shadow: none;
+  .output .action {
+    min-width: 13rem;
   }
   .action span {
     display: inline-flex;
@@ -544,43 +642,107 @@ import Invite from "./invite.astro";
   .has-copy .copied {
     display: inline-flex;
   }
-  .action:focus-visible {
-    outline-color: var(--ink);
+  /* Latched down until the cue changes. */
+  .has-copy .action {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 35%),
+      0 1px 0 #9c3400;
   }
   [role="status"] {
-    text-align: center;
-    margin-top: 0.8rem;
-    text-wrap: balance;
+    padding: 0 var(--gutter) 1.5rem;
+    line-height: 1.4;
   }
   [role="status"]:empty {
-    margin: 0;
+    padding: 0;
   }
-  @media (max-width: 55rem) {
-    section {
+  @media (prefers-reduced-motion: no-preference) {
+    .switch button {
+      transition:
+        transform 0.07s,
+        box-shadow 0.07s,
+        background-color 0.12s;
+    }
+    .wave rect {
+      transition: fill 0.065s linear;
+    }
+  }
+  @media (forced-colors: active) {
+    .wave svg {
+      display: none;
+    }
+    input[type="range"] {
+      left: 0;
+      width: 100%;
+      appearance: auto;
+    }
+    .switch button[aria-pressed="true"] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: -5px;
+    }
+    .switch button:focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+    .preview {
+      border-color: CanvasText;
+    }
+  }
+  @media (max-width: 60rem) {
+    header,
+    .output {
       grid-template-columns: minmax(0, 1fr);
-      max-width: 36rem;
+    }
+    .inputs {
+      grid-template-columns: minmax(0, 1fr) 13rem;
+    }
+    .timing {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+    .inputs > div,
+    .timing > div {
+      padding: 1.25rem;
+    }
+    .faceplate,
+    .output {
+      padding-inline: 1.25rem;
+    }
+    [role="status"] {
+      padding-inline: 1.25rem;
+    }
+  }
+  @media (max-width: 42rem) {
+    .inputs,
+    .timing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .inputs > div + div,
+    .timing > div + div {
+      border-left: 0;
+      border-top: 1px solid var(--line);
     }
   }
   @media (max-width: 36rem) {
     section {
-      width: 91%;
+      padding-inline: 0.6rem;
     }
-    li {
-      padding-left: 2.85rem;
+    header {
+      padding-inline: calc(var(--gutter) - 0.6rem);
     }
-    .timing p {
-      font-size: 0.875rem;
+    .timeline {
+      --inset: 1rem;
+      --thumb: 0.75rem;
     }
-  }
-  @media (max-width: 26rem) {
+    /* One LCD row per field, with the link under its name. */
     .preview {
-      padding: 0.75rem;
+      padding: 0.85rem 1rem;
     }
-    #command {
-      font-size: 0.82rem;
-    }
-    .duration-label span {
-      font-size: 0.8rem;
+    #command strong,
+    #command span,
+    #command span:first-of-type b {
+      display: block;
+      margin-right: 0;
     }
   }
 </style>

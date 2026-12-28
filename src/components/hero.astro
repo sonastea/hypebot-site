@@ -1,153 +1,276 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import landing from "../hypebot_landing.png";
+import landing from "../hypebot_landing_dusk.png";
 import Invite from "./invite.astro";
 ---
 
-<section class="poster">
-  <Image
-    src={landing}
-    alt="HypeBot rocking out on a beach at sunset"
-    widths={[640, 960, 1280, 1672]}
-    sizes="(max-width: 48rem) 178vw, 100vw"
-    format="webp"
-    quality={88}
-    priority
-  />
+<section class="marks" aria-labelledby="headline">
   <div class="pitch">
-    <h1>
-      Make an
+    <h1 id="headline">
+      Walk in
       <br />
-      entrance.
+      loud.
     </h1>
-    <p>HypeBot plays your song when you join a Discord voice channel.</p>
-    <div class="flex items-center flex-wrap gap-x-6 gap-y-2">
-      <Invite />
-      <a href="#commands" class="learn">
-        How it works{" "}
-        <Icon name="bx:down-arrow-alt" size={22} aria-hidden="true" />
-      </a>
+    <div class="cue">
+      <p>
+        HypeBot plays your walk-out song the moment you join a Discord voice
+        channel. Everyone in the room hears you arrive.
+      </p>
+      <div class="housing">
+        <Invite />
+      </div>
     </div>
+    <a href="#commands" class="learn">
+      Cue your song
+      <Icon name="bx:down-arrow-alt" size={24} aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="monitor panel">
+    <p class="badge mono">
+      <span class="lamp on"></span>
+      Ready for voice // 00:15 max
+      <svg
+        class="signature"
+        viewBox="0 0 120 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M1 12H35L40 8L45 15L51 3L57 21L63 8L69 12H119"></path>
+      </svg>
+    </p>
+    <div class="screen">
+      <Image
+        src={landing}
+        alt="HypeBot rocking out on a beach at dusk"
+        widths={[640, 960, 1280, 1672]}
+        sizes="(max-width: 60rem) 125vw, 1080px"
+        format="webp"
+        quality={88}
+        priority
+      />
+    </div>
+    <dl class="mono">
+      <div>
+        <dt>Source</dt>
+        <dd>YouTube</dd>
+      </div>
+      <div>
+        <dt>Trigger</dt>
+        <dd>You join voice</dd>
+      </div>
+      <div>
+        <dt>Per server</dt>
+        <dd>One song</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
 <style>
-  .poster {
-    position: relative;
-    isolation: isolate;
-    margin: auto;
-    max-width: 120rem;
-    background: var(--sky);
-    overflow: hidden;
-    container-type: inline-size;
-  }
-  .poster img {
-    width: 100%;
-  }
-  @media (width > 48rem) {
-    /* Shade only the sky behind the links, leaving the sun and hand clear. */
-    .poster::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        ellipse 43% 23% at 24% 0,
-        rgb(8 28 48 / 65%) 45%,
-        transparent
-      );
-      pointer-events: none;
-    }
-    .pitch :global(.action:focus-visible) {
-      outline-color: var(--ink);
-    }
+  section {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    border-bottom: 1px solid var(--line);
   }
   .pitch {
-    position: absolute;
-    top: 14.5%;
-    left: 6%;
-    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    border-right: 1px solid var(--line);
   }
   h1 {
-    width: fit-content;
-    color: var(--cream);
-    font: 400 8.4cqw/0.99 var(--display);
+    padding: clamp(1.75rem, 3.4vw, 3rem) var(--gutter) 2rem;
+    font: 400 clamp(4.5rem, 29cqi, 12rem) / 1.02 var(--display);
+    letter-spacing: -0.015em;
     text-transform: uppercase;
-    transform: rotate(-5deg) skewX(-7deg);
-    text-shadow: -0.028em 0.045em 0 var(--ink);
-    -webkit-text-stroke: 0.022em var(--ink);
-    paint-order: stroke fill;
   }
-  p {
-    max-width: 31cqw;
-    margin: 2.3cqw 0 1.55cqw;
-    font-size: clamp(1rem, 1.65cqw, 2rem);
-    font-weight: 700;
-    line-height: 1.32;
-    text-wrap: balance;
+  .cue {
+    margin-top: auto;
+    padding: 0 var(--gutter) var(--gutter);
+  }
+  .cue p {
+    max-width: 27rem;
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  /* The recess the invite key is mounted in. */
+  .housing {
+    padding: 0.6rem;
+    background: var(--recess);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    box-shadow:
+      inset 0 2px 6px #000,
+      0 1px 0 rgb(255 255 255 / 8%);
+  }
+  .housing :global(.action) {
+    display: flex;
+    min-height: 4.5rem;
+    font-size: 1.4rem;
   }
   .learn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.3em;
-    font-weight: 850;
-    font-size: clamp(1rem, 1.28cqw, 1.4rem);
-    padding-block: 0.7rem;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    padding-inline: var(--gutter);
+    border-top: 1px solid var(--line);
+    font-size: 1.1rem;
+    font-weight: 600;
   }
   .learn:hover {
-    color: var(--ink);
-    text-decoration: underline;
+    background: var(--panel);
   }
-  @media (max-width: 68rem) {
+  .learn:focus-visible {
+    outline-offset: -4px;
+  }
+  .monitor {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  /* The pulse from HypeBot's visor, engraved in the bezel. */
+  .signature {
+    flex: 0 1 7.5rem;
+    min-width: 0;
+    margin-left: auto;
+    color: var(--edge);
+  }
+  .screen {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    margin-inline: 1rem;
+    background: var(--recess);
+    border: 1px solid #000;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 4px var(--recess),
+      0 0 0 5px rgb(255 255 255 / 16%),
+      0 6px 0 rgb(255 255 255 / 5%);
+  }
+  /* Cropped from the left, which keeps the raised hand and both shoes. */
+  .screen img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: right center;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    min-height: 4.5rem;
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  dl div {
+    align-content: center;
+    padding: 0.75rem 1.25rem;
+  }
+  dl div + div {
+    border-left: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    font-weight: 600;
+  }
+  /* Tablets keep the split deck. */
+  @media (max-width: 60rem) {
+    section {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+    h1 {
+      padding-block: 1.75rem 1.25rem;
+    }
+    .cue p {
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+    .housing {
+      padding: 0.45rem;
+    }
+    .housing :global(.action) {
+      min-height: 3.75rem;
+      padding-inline: 0.6rem;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+    .learn {
+      min-height: 3.5rem;
+      font-size: 1rem;
+    }
+    .badge {
+      min-height: 2.75rem;
+      padding-inline: 0.9rem;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+    }
+    .signature {
+      display: none;
+    }
+    .screen {
+      margin-inline: 0.65rem;
+    }
+    /* The screen is nearly square here, so center the crop on the robot. */
+    .screen img {
+      object-position: 75% center;
+    }
+    dl {
+      font-size: 0.75rem;
+    }
+    dl div {
+      padding-inline: 0.75rem;
+    }
+  }
+  @media (max-width: 42rem) {
+    h1 {
+      font-size: clamp(4.5rem, 29cqi, 8.5rem);
+    }
+    .screen img {
+      object-position: right center;
+    }
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .pitch {
-      top: 15.5%;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
-    h1 {
-      font-size: 7.7cqw;
-    }
-    .pitch > div {
-      column-gap: 1rem;
+    .cue {
+      padding-bottom: 1rem;
     }
   }
-  @media (48rem < width <= 56rem) {
-    h1 {
-      font-size: 7.25cqw;
-    }
-    .pitch :global(.action) {
-      padding: 0.6em 1.15em;
+  @media (max-width: 22rem) {
+    dl div {
+      padding-inline: 0.5rem;
     }
   }
-  @media (max-width: 48rem) {
-    .poster {
-      display: flex;
-      flex-direction: column-reverse;
-    }
-    .poster img {
-      aspect-ratio: 1;
-      object-fit: cover;
-      object-position: 76% center;
-    }
-    .pitch {
-      position: static;
-      text-align: center;
-      color: var(--cream);
-      padding: 2.3rem 1rem 1.5rem;
-    }
-    h1 {
-      font-size: min(18cqw, 6rem);
-      margin: auto;
-    }
-    p {
-      font-size: 1.12rem;
-      margin: 1.6rem auto 1rem;
-      max-width: 23rem;
-      font-weight: 550;
-    }
-    .pitch > div {
-      justify-content: center;
-    }
-    .learn:hover {
-      color: var(--sun);
+  @media (forced-colors: active) {
+    .screen {
+      border-color: CanvasText;
     }
   }
 </style>

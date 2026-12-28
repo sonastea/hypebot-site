@@ -18,8 +18,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
-    "@fontsource/anton": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "astro-icon": "^1.2.0",

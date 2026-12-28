@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 ---
 
 <footer>
-  <div class="wrap flex items-center flex-wrap gap-x-7 gap-y-3 py-8 sm:py-10">
+  <div class="bar flex items-center flex-wrap gap-x-7 gap-y-3 py-8">
     <div class="credits flex flex-wrap gap-x-6 gap-y-1 mr-auto">
       <span>© {new Date().getFullYear()} HypeBot</span>
       <span id="stats" hidden></span>
@@ -48,26 +48,22 @@ import { Icon } from "astro-icon/components";
 </script>
 
 <style>
-  footer {
-    color: var(--ink);
-    background: var(--sun);
-    font-weight: 700;
+  .bar {
+    padding-inline: var(--gutter);
+  }
+  .credits {
+    color: var(--muted);
+    font: 500 0.85rem/1.6 var(--mono);
+  }
+  a {
+    font-weight: 600;
   }
   a:hover {
-    color: var(--ink);
     text-decoration: underline;
   }
   @media (max-width: 53rem) {
     .credits {
       flex-direction: column;
-    }
-  }
-  @media (max-width: 40rem) {
-    .wrap {
-      justify-content: center;
-    }
-    .credits {
-      text-align: center;
       width: 100%;
     }
   }

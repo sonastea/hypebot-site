@@ -3,14 +3,19 @@ import { Icon } from "astro-icon/components";
 const support = "https://discord.com/invite/y5XaQCbGXR";
 ---
 
-<a id="community" href={support} aria-haspopup="dialog" class="py-3">
+<a id="community" href={support} aria-haspopup="dialog">
   Community
 </a>
-<dialog id="community-dialog" aria-labelledby="community-title" closedby="any">
-  <div class="flex items-center justify-between mb-4">
+<dialog
+  id="community-dialog"
+  class="panel"
+  aria-labelledby="community-title"
+  closedby="any"
+>
+  <div class="faceplate">
     <h2 id="community-title">HypeBot community</h2>
     <form method="dialog">
-      <button aria-label="Close community" class="p-2" autofocus>
+      <button aria-label="Close community" autofocus>
         <Icon name="bx:x" size={26} aria-hidden="true" />
       </button>
     </form>
@@ -23,7 +28,7 @@ const support = "https://discord.com/invite/y5XaQCbGXR";
     ></iframe>
   </template>
   <a
-    class="action w-full mt-5"
+    class="action w-full mt-4"
     href={support}
     target="_blank"
     rel="noopener noreferrer"
@@ -53,22 +58,53 @@ const support = "https://discord.com/invite/y5XaQCbGXR";
 <style>
   dialog {
     margin: auto;
-    padding: 1.25rem;
-    background: var(--ink);
-    color: var(--cream);
-    width: min(26rem, 94vw);
+    padding: 1rem;
+    color: var(--ink);
+    width: min(26rem, 100vw - 2rem);
     max-height: 92dvh;
-    border-radius: 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 10%),
+      0 6px 0 var(--recess);
   }
   dialog::backdrop {
-    background: rgb(2 20 34 / 75%);
+    background: rgb(5 6 7 / 80%);
+  }
+  .faceplate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -1rem -1rem 1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    background: var(--recess);
+    border-bottom: 1px solid var(--line);
   }
   h2 {
-    font-size: 1.35rem;
-    font-weight: 850;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  dialog button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--edge);
+    border-radius: 2px;
+  }
+  dialog button:hover {
+    background: var(--panel);
+  }
+  dialog button:focus-visible {
+    outline-offset: 2px;
   }
   iframe {
+    display: block;
     width: 100%;
-    height: min(24rem, 52dvh);
+    height: min(20rem, 48dvh);
+    border: 1px solid var(--edge);
+    /* Matches the widget, so the browser leaves its canvas transparent. */
+    color-scheme: light;
   }
 </style>
