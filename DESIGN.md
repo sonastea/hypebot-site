@@ -77,7 +77,13 @@ Broadcast soundboard meets game operation drop. The page is a piece of equipment
 
 ## Colors
 
-Custom properties in `src/styles/global.css`.
+Matte charcoal, warm off-white and a single orange lamp. Custom properties live in `src/styles/global.css`.
+
+### Primary
+
+- **Signal** (#ff5500): Primary actions and active states. Hover lightens to Signal Hover (#ff6a1f), and Signal Side (#9c3400) is the key's side edge.
+
+### Neutral
 
 - **Ground** (#0d0e11): Page surface, and text on Signal.
 - **Panel** (#16181d): Monitor, builder, dialog and hover fill.
@@ -86,7 +92,6 @@ Custom properties in `src/styles/global.css`.
 - **Muted** (#aaa8a3): Help text, labels and tags.
 - **Edge** (#74767c): Control outlines and unlit meter segments, 3.9:1 on Panel.
 - **Line** (white at 10%): Architectural grid. Decorative only, never a control outline.
-- **Signal** (#ff5500): Primary actions and active states.
 
 ### Named Rules
 
@@ -95,8 +100,8 @@ Custom properties in `src/styles/global.css`.
 ## Typography
 
 - **Anton** (`--display`): Headlines only, uppercase.
-- **Space Grotesk**: Body, titles, labels and buttons.
-- **JetBrains Mono** (`--mono`): Commands, times, status and step tags. Ligatures are off so `//` stays two strokes.
+- **Space Grotesk Variable**: Body, titles, labels and buttons.
+- **JetBrains Mono Variable** (`--mono`): Commands, times, status and step tags. Ligatures are off so `//` stays two strokes.
 
 ## Layout
 
@@ -107,9 +112,21 @@ Custom properties in `src/styles/global.css`.
 
 ## Elevation & Depth
 
-Depth is mechanical. Keys have a hard side edge and travel down onto it. Recesses have an inner shadow. There are no soft drop shadows, blurs or gradients.
+Depth is mechanical. Keys have a hard side edge and travel down onto it. Recesses have an inner shadow. There are no soft drop shadows or blurs, and the only gradient draws the LCD's scan rows.
 
 **Grain** (`src/textures/grain.svg`) sits in the ground and panels, never over the artwork. **Registration marks** (`.marks`) sit on section corners.
+
+## Shapes
+
+Machined corners, never pills: 3px on keys, fields and the LCD, 4px on panels, 5px on key housings. Sections and grid cells are square. Only status lamps are round.
+
+### Artwork
+
+The original PNGs were supplied by the project owner. Astro generates the served sizes and formats.
+
+- `src/hypebot_landing.png` (1672 x 941): Original artwork and the source for the dusk version.
+- `src/hypebot_landing_dusk.png` (1672 x 941): Monitor and social image. The same artwork with only the sky and sea regraded from teal to charcoal, so it sits on the page surface. Keep the raised hand and both shoes in every crop.
+- `src/hypebot_portrait.png` (1254 x 1254): Header avatar.
 
 ## Components
 
@@ -136,14 +153,6 @@ Add, configure and broadcast, in 1.5px strokes. Decorative and hidden from assis
 ### Community dialog
 
 Panel with a recessed title bar. The Discord widget loads when it opens and cannot be restyled.
-
-## Artwork
-
-The original PNGs were supplied by the project owner. Astro generates the served sizes and formats.
-
-- `src/hypebot_landing.png` (1672 x 941): Original artwork and the source for the dusk version.
-- `src/hypebot_landing_dusk.png` (1672 x 941): Monitor and social image. The same artwork with only the sky and sea regraded from teal to charcoal, so it sits on the page surface. Keep the raised hand and both shoes in every crop.
-- `src/hypebot_portrait.png` (1254 x 1254): Header avatar.
 
 ## Do's and Don'ts
 
