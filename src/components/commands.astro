@@ -13,7 +13,7 @@ import Invite from "./invite.astro";
         </h3>
         <p>
           You’ll need the Manage Server permission. Once HypeBot’s in, everyone
-          can pick their own song.
+          can pick their own song, with a different one in each server.
         </p>
       </li>
       <li>
@@ -34,8 +34,7 @@ import Invite from "./invite.astro";
       </li>
     </ol>
     <p>
-      Use <code>/set</code> again to change your song or <code>/clear</code> to
-      remove it.
+      <code>/clear</code> removes your song.
     </p>
   </div>
 
@@ -121,15 +120,15 @@ import Invite from "./invite.astro";
 
     <div class="preview">
       <code id="command">
-        <strong>/set</strong> <span>song-url:</span>
-        <b>your-link</b>{" "}
-        <span class="options">
-          <span>
-            start-time:<b>0s</b>
-          </span>{" "}
-          <span>
-            duration:<b>8</b>
-          </span>
+        <strong>/set</strong>{" "}
+        <span>
+          song-url:<b>your-link</b>
+        </span>{" "}
+        <span>
+          start-time:<b>0s</b>
+        </span>{" "}
+        <span>
+          duration:<b>8</b>
         </span>
       </code>
     </div>
@@ -143,7 +142,7 @@ import Invite from "./invite.astro";
         Copied!
       </span>
     </button>
-    <p role="status">Choose /set in Discord and enter these values.</p>
+    <p role="status"></p>
   </form>
 </section>
 
@@ -155,7 +154,6 @@ import Invite from "./invite.astro";
   const command = form.querySelector<HTMLElement>("#command")!;
   const [urlValue, startValue, lengthValue] = command.querySelectorAll("b");
   const status = form.querySelector<HTMLElement>('[role="status"]')!;
-  const hint = status.textContent!;
   const clipRange = form.querySelector<HTMLElement>("#clip-range")!;
   const bars = form.querySelectorAll(".wave rect");
 
@@ -226,7 +224,7 @@ import Invite from "./invite.astro";
   let customStart = false;
   function update(event?: Event) {
     form.classList.remove("has-copy");
-    if (status.textContent !== hint) status.textContent = hint;
+    status.textContent = "";
     const video = videoLink(song.value.trim());
     if (event?.target === start) customStart = true;
     if (event?.target === song && !customStart) {
@@ -285,7 +283,7 @@ import Invite from "./invite.astro";
     display: grid;
     grid-template-columns: 1fr 1.1fr;
     gap: clamp(2rem, 7vw, 7rem);
-    align-items: center;
+    align-items: start;
     width: min(88%, 80rem);
     margin: auto;
     padding-block: clamp(3.5rem, 7.4vw, 8rem);
@@ -504,8 +502,7 @@ import Invite from "./invite.astro";
     min-height: 1.45em;
   }
   .preview {
-    container-type: inline-size;
-    padding: 1rem 1.15rem;
+    padding: 0.8rem 1rem;
     border-radius: 0.65rem;
     margin: 1.4rem 0 1rem;
     background: var(--ink);
@@ -513,27 +510,23 @@ import Invite from "./invite.astro";
     overflow-wrap: anywhere;
     user-select: all;
   }
-  #command {
-    line-height: 1.8;
-  }
   #command strong {
     color: var(--cream);
+    margin-right: 0.2rem;
   }
-  #command span,
-  #command > b {
+  /* Inline blocks keep a manual selection on one line when it is copied. */
+  #command span {
     display: inline-block;
     max-width: 100%;
-    vertical-align: top;
-  }
-  .options {
-    width: 100%;
-  }
-  @container (min-width: 24rem) {
-    .options {
-      padding-left: 5ch;
-    }
+    margin-block: 0.2rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    background: #1b3a52;
+    vertical-align: middle;
   }
   .preview b {
+    display: inline-block;
+    max-width: 100%;
     color: var(--pulse);
   }
   .action {
@@ -558,7 +551,9 @@ import Invite from "./invite.astro";
     text-align: center;
     margin-top: 0.8rem;
     text-wrap: balance;
-    min-height: 1.45em;
+  }
+  [role="status"]:empty {
+    margin: 0;
   }
   @media (max-width: 55rem) {
     section {

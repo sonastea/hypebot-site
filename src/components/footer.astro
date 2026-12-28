@@ -1,27 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
-import portrait from "../hypebot_portrait.png";
-import Invite from "./invite.astro";
 ---
 
 <footer>
-  <div class="closer">
-    <Image
-      src={portrait}
-      alt="HypeBot in the evening sun"
-      widths={[480, 800, 1254]}
-      sizes="(max-width: 40rem) 100vw, 40vw"
-      format="webp"
-      quality={86}
-    />
-    <div class="join">
-      <h2>Got a song in mind?</h2>
-      <p>You can use a different one in each server.</p>
-      <Invite />
-    </div>
-  </div>
-  <div class="wrap flex items-center flex-wrap gap-x-7 gap-y-3 py-7">
+  <div class="wrap flex items-center flex-wrap gap-x-7 gap-y-3 py-8 sm:py-10">
     <div class="credits flex flex-wrap gap-x-6 gap-y-1 mr-auto">
       <span>© {new Date().getFullYear()} HypeBot</span>
       <span id="stats" hidden></span>
@@ -66,54 +48,14 @@ import Invite from "./invite.astro";
 </script>
 
 <style>
-  .closer {
-    display: grid;
-    grid-template-columns: 40% auto;
-    align-items: center;
+  footer {
     color: var(--ink);
     background: var(--sun);
-    max-width: 120rem;
-    margin: auto;
-  }
-  .closer img {
-    width: 100%;
-    height: 100%;
-    max-height: 30rem;
-    object-fit: cover;
-    object-position: 50% 23%;
-  }
-  .join {
-    padding: 3rem 8vw;
-  }
-  h2 {
-    font: 400 clamp(2.6rem, 5vw, 6rem)/1.1 var(--display);
-    text-wrap: balance;
-    text-transform: uppercase;
-    transform: skewX(-7deg);
-  }
-  p {
-    font-size: clamp(1.1rem, 1.65vw, 1.5rem);
-    font-weight: 650;
-    margin: 0.7rem 0 1.6rem;
-    text-wrap: balance;
-  }
-  .join :global(.action) {
-    background: var(--ink);
-    color: var(--cream);
-    box-shadow: none;
-  }
-  .join :global(.action:hover) {
-    color: var(--sun);
-  }
-  .join :global(.action:focus-visible) {
-    outline-color: var(--ink);
-  }
-  .wrap {
     font-weight: 700;
   }
-  .wrap span {
-    color: #bad4df;
-    font-weight: 500;
+  a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
   @media (max-width: 53rem) {
     .credits {
@@ -121,17 +63,6 @@ import Invite from "./invite.astro";
     }
   }
   @media (max-width: 40rem) {
-    .closer {
-      grid-template-columns: 100%;
-      text-align: center;
-    }
-    .closer img {
-      aspect-ratio: 1.6;
-      height: auto;
-    }
-    .join {
-      padding: 2.5rem 1rem;
-    }
     .wrap {
       justify-content: center;
     }

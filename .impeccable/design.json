@@ -238,11 +238,6 @@
         "purpose": "At or below: Navigation and hero copy share a teal background above a square crop."
       },
       {
-        "name": "closer-stack",
-        "value": "40rem",
-        "purpose": "At or below: Closing band stacks and centers."
-      },
-      {
         "name": "phone",
         "value": "36rem",
         "purpose": "At or below: 91% gutter, compact header, GitHub icon hidden."
@@ -267,14 +262,6 @@
       "description": "Primary action on artwork or ink.",
       "html": "<a class=\"ds-action\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z\"/></svg>Add to Discord</a>",
       "css": ".ds-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: 0.84em 1.45em; background: var(--sun); color: var(--ink); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: clamp(1.06rem, 1.4vw, 1.45rem); line-height: 1.2; font-weight: 850; text-decoration: none; border-radius: 2em; box-shadow: 0 0.2em 0.1em #071c3099; } .ds-action:hover { background: #ffda85; color: var(--ink); } .ds-action:focus-visible { outline: 3px solid var(--pulse); outline-offset: 4px; } .ds-action:active { transform: translateY(2px); } @media (max-width: 36rem) { .ds-action { padding-inline: 1.15em; } } @media (prefers-reduced-motion: no-preference) { .ds-action { transition: background-color 0.16s, transform 0.16s; } }"
-    },
-    {
-      "name": "Ink Action",
-      "kind": "button",
-      "refersTo": "action-on-sun",
-      "description": "Invite action on the gold closing band.",
-      "html": "<div class=\"ds-sun-band\"><a class=\"ds-action-ink\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z\"/></svg>Add to Discord</a></div>",
-      "css": ".ds-sun-band { padding: 1.5rem; background: var(--sun); color: var(--ink); } .ds-action-ink { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: 0.84em 1.45em; background: var(--ink); color: var(--cream); font-family: \"Hanken Grotesk Variable\", sans-serif; font-size: clamp(1.06rem, 1.4vw, 1.45rem); line-height: 1.2; font-weight: 850; text-decoration: none; border-radius: 2em; box-shadow: none; } .ds-action-ink:hover { background: var(--ink); color: var(--sun); } .ds-action-ink:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; } .ds-action-ink:active { transform: translateY(2px); } @media (max-width: 36rem) { .ds-action-ink { padding-inline: 1.15em; } } @media (prefers-reduced-motion: no-preference) { .ds-action-ink { transition: background-color 0.16s, transform 0.16s; } }"
     },
     {
       "name": "Header Links",
@@ -302,9 +289,9 @@
       "name": "Command Preview",
       "kind": "custom",
       "refersTo": "command-preview",
-      "description": "Selectable command with highlighted values.",
-      "html": "<div class=\"ds-command\"><code><strong>/set</strong> <span>song-url:</span><b>your-link</b> <span class=\"ds-options\"><span>start-time:<b>0s</b></span> <span>duration:<b>8</b></span></span></code></div>",
-      "css": ".ds-command { container-type: inline-size; padding: 1rem 1.15rem; background: var(--ink); color: #c4dbe1; border-radius: 0.65rem; overflow-wrap: anywhere; user-select: all; } .ds-command code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 0.9em; line-height: 1.8; } .ds-command strong { color: var(--cream); } .ds-command b { color: var(--pulse); } .ds-command span, .ds-command code > b { display: inline-block; max-width: 100%; vertical-align: top; } .ds-options { box-sizing: border-box; width: 100%; } @container (min-width: 24rem) { .ds-options { padding-left: 5ch; } }"
+      "description": "Selectable command with each option in a chip.",
+      "html": "<div class=\"ds-command\"><code><strong>/set</strong> <span>song-url:<b>your-link</b></span> <span>start-time:<b>0s</b></span> <span>duration:<b>8</b></span></code></div>",
+      "css": ".ds-command { padding: 0.8rem 1rem; background: var(--ink); color: #c4dbe1; border-radius: 0.65rem; overflow-wrap: anywhere; user-select: all; } .ds-command code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 0.9em; } .ds-command strong { color: var(--cream); margin-right: 0.2rem; } .ds-command b { display: inline-block; max-width: 100%; color: var(--pulse); } .ds-command span { box-sizing: border-box; display: inline-block; max-width: 100%; margin-block: 0.2rem; padding: 0.2rem 0.55rem; border-radius: 0.35rem; background: #1b3a52; vertical-align: middle; }"
     },
     {
       "name": "Poster Headline",
