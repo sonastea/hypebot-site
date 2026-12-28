@@ -116,6 +116,8 @@ A push to `master` runs [the workflow](.github/workflows/ci.yml):
 2. Build the Docker image and push it to `ghcr.io/sonastea/hypesite`.
 3. Pull the new image on the server over SSH and replace the container.
 
+Pull requests run the checks and build the image, but don't push or deploy it.
+
 ## License
 
 [GPL-3.0](LICENSE)
