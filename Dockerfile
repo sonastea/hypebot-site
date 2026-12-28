@@ -9,6 +9,10 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM httpd:2.4.72 AS runtime
-COPY --from=build /app/dist /usr/local/apache2/htdocs/
+FROM nginx:1.31.11-alpine AS runtime
+RUN rm -rf /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist /usr/share/nginx/html/
+USER nginx
 EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
