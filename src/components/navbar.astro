@@ -3,9 +3,10 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import portrait from "../hypebot_portrait.png";
 import Community from "./community.astro";
+import Knobs from "./knobs.astro";
 ---
 
-<header>
+<header class="relative">
   <nav class="flex items-stretch" aria-label="Main">
     <a href="/" class="brand flex items-center">
       <Image
@@ -28,6 +29,7 @@ import Community from "./community.astro";
       <Icon name="bx:bxl-github" size={26} aria-hidden="true" />
     </a>
   </nav>
+  <Knobs level={0} />
 </header>
 
 <style>

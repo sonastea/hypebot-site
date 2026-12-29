@@ -101,7 +101,7 @@ src/
 ├── layouts/       HTML shell, SEO and social tags
 ├── pages/         Routes (just the landing page)
 ├── styles/        Tailwind import, colors and shared styles
-├── textures/      Surface grain and registration marks
+├── textures/      Surface grain
 └── *.png          Source artwork
 DESIGN.md          Colors, type and component rules
 PRODUCT.md         What the site is for and what it must keep

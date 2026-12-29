@@ -1,8 +1,10 @@
 ---
 import { Icon } from "astro-icon/components";
+import Knobs from "./knobs.astro";
+import VisorSeam from "./visor-seam.astro";
 ---
 
-<section id="commands" class="marks" aria-labelledby="cue-title">
+<section id="commands" class="relative" aria-labelledby="cue-title">
   <header>
     <h2 id="cue-title">Pick your moment.</h2>
     <p>
@@ -144,6 +146,8 @@ import { Icon } from "astro-icon/components";
     </div>
     <p role="status"></p>
   </form>
+  <VisorSeam step={2} />
+  <Knobs level={2} />
 </section>
 
 <script>

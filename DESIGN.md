@@ -11,6 +11,7 @@ colors:
   signal: "#ff5500"
   signal-hover: "#ff6a1f"
   signal-side: "#9c3400"
+  gold: "#f0b94a"
 typography:
   display:
     fontFamily: "Anton, Impact, sans-serif"
@@ -70,7 +71,7 @@ Broadcast soundboard meets game operation drop. The page is a piece of equipment
 
 **Key Characteristics:**
 
-- One bordered frame with registration marks where sections meet
+- One bordered frame, joined by details taken from HypeBot himself
 - Condensed Anton headlines, monospace readouts
 - Orange only where something can be pressed or is live
 - Every lit segment, wire and label describes how HypeBot really works
@@ -82,6 +83,10 @@ Matte charcoal, warm off-white and a single orange lamp. Custom properties live 
 ### Primary
 
 - **Signal** (#ff5500): Primary actions and active states. Hover lightens to Signal Hover (#ff6a1f), and Signal Side (#9c3400) is the key's side edge.
+
+### Accent
+
+- **Gold** (#f0b94a): Knob rims, a brighter take on the ring of his camera lens. The visor seam's lens ring uses a deeper #c9963f, so it never reads as a control.
 
 ### Neutral
 
@@ -114,11 +119,11 @@ Matte charcoal, warm off-white and a single orange lamp. Custom properties live 
 
 Depth is mechanical. Keys have a hard side edge and travel down onto it. Recesses have an inner shadow. There are no soft drop shadows or blurs, and the only gradient draws the LCD's scan rows.
 
-**Grain** (`src/textures/grain.svg`) sits in the ground and panels, never over the artwork. **Registration marks** (`.marks`) sit on section corners.
+**Grain** (`src/textures/grain.svg`) sits in the ground and panels, never over the artwork. **Volume knobs** (`knobs.astro`) sit where section lines meet the frame.
 
 ## Shapes
 
-Machined corners, never pills: 3px on keys, fields and the LCD, 4px on panels, 5px on key housings. Sections and grid cells are square. Only status lamps are round.
+Machined corners, never pills: 3px on keys, fields and the LCD, 4px on panels, 5px on key housings. Sections and grid cells are square. Only status lamps, knobs and the visor lens are round.
 
 ### Artwork
 
@@ -136,7 +141,7 @@ Orange cap with a 5px side edge, pressing down 4px. In the hero it sits in a rec
 
 ### Monitor
 
-Status badge, bezel, artwork and three facts. The badge states the real 15 second limit. HypeBot's visor pulse is engraved beside it on wide screens.
+Status badge, bezel, artwork and three facts. The badge states the real 15 second limit.
 
 ### Duration keys and meter
 
@@ -146,9 +151,17 @@ The 8s and 15s keys are presets for the range input, and neither is pressed at o
 
 Off-white until the link and start time are valid, then Signal with a glow. One click selects the whole command.
 
+### Volume knobs
+
+A 27px dial at each end of a section line: a plus of five holes from his chest speaker, a Gold rim and eleven marks. They turn up from low at the header to full above the footer. Decorative, static and hidden from assistive technology.
+
+### Visor seams
+
+`visor-seam.astro` replaces a stretch of each section's bottom line with the three crests and camera lens from HypeBot's visor, traced from the portrait. It steps across the guide's three columns (the first shifts right on tablets to clear the hero link) and grows on the way down. The wave and inner ring are gray and only the outer lens ring is gold. Static and never orange.
+
 ### Signal flow icons
 
-Add, configure and broadcast, in 1.5px strokes. Decorative and hidden from assistive technology.
+Add, configure and broadcast, in 1.5px strokes. His raised hand appears once, beside the walkout tag. All are decorative and hidden from assistive technology.
 
 ### Community dialog
 
@@ -168,4 +181,5 @@ Panel with a recessed title bar. The Discord widget loads when it opens and cann
 - **Don't** use Signal for decoration.
 - **Don't** invent telemetry, serial numbers or audio data.
 - **Don't** use Anton for instructions, labels or buttons.
-- **Don't** tint, redraw or cover the robot.
+- **Don't** tint, redraw or cover the robot in the artwork.
+- **Don't** repeat the raised hand or add another seam motif.

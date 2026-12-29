@@ -11,6 +11,8 @@
   --muted: #aaa8a3;
   /* Primary actions and active states only. */
   --signal: #ff5500;
+  /* Knob rims only, brighter than HypeBot's camera lens. */
+  --gold: #f0b94a;
   --line: rgb(255 255 255 / 10%);
   /* Control outlines need 3:1 against the panel. */
   --edge: #74767c;
@@ -56,26 +58,6 @@ code,
   margin-inline: auto;
   border: 1px solid var(--line);
   border-block: 0;
-}
-/* Registration marks centered on all four corners of a bordered container. */
-.marks {
-  position: relative;
-}
-.marks::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: -7px;
-  pointer-events: none;
-  background-image:
-    url("../textures/mark.svg"), url("../textures/mark.svg"),
-    url("../textures/mark.svg"), url("../textures/mark.svg");
-  background-position:
-    0 0,
-    100% 0,
-    0 100%,
-    100% 100%;
-  background-repeat: no-repeat;
 }
 
 .skip {

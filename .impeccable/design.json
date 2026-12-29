@@ -138,6 +138,21 @@
           "oklch(84% 0.089 40)",
           "oklch(95% 0.044 40)"
         ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Gold",
+        "canonical": "#f0b94a",
+        "tonalRamp": [
+          "oklch(15% 0.03 81)",
+          "oklch(27% 0.055 81)",
+          "oklch(38% 0.078 81)",
+          "oklch(50% 0.103 81)",
+          "oklch(61% 0.126 81)",
+          "oklch(72% 0.14 81)",
+          "oklch(82% 0.139 81)",
+          "oklch(93% 0.06 81)"
+        ]
       }
     },
     "typographyMeta": {
@@ -310,7 +325,7 @@
     "northStar": "The Cue Deck",
     "overview": "Broadcast soundboard meets game operation drop. The page is a piece of equipment: matte charcoal surfaces, a visible 1px grid, recessed controls and one orange lamp color. The beach artwork is the only full-color element, shown on the deck's monitor.",
     "keyCharacteristics": [
-      "One bordered frame with registration marks where sections meet",
+      "One bordered frame, joined by details taken from HypeBot himself",
       "Condensed Anton headlines, monospace readouts",
       "Orange only where something can be pressed or is live",
       "Every lit segment, wire and label describes how HypeBot really works"

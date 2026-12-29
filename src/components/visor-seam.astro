@@ -1,0 +1,97 @@
+---
+// HypeBot's visor, traced from the portrait: three crests running into his
+// camera lens. It replaces a stretch of the section's bottom line.
+interface Props {
+  step: 1 | 2 | 3;
+}
+
+const { step } = Astro.props;
+---
+
+<svg
+  class:list={["visor", `step-${step}`]}
+  viewBox="0 0 88 40"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path class="gap" d="M0 20H56"></path>
+  <path d="M0 20C4 20 5 12.2 9 12.2S13.5 23.6 17 23.6S25 1 29.6 1S34.5 26 38 26S44 11.7 48 11.7S52 20 56 20H70"></path>
+  <circle class="lens" cx="79" cy="20" r="8.25"></circle>
+  <circle cx="79" cy="20" r="4"></circle>
+</svg>
+
+<style>
+  .visor {
+    --size: 5.5rem;
+    position: absolute;
+    z-index: 1;
+    bottom: -0.5px;
+    left: var(--at);
+    width: var(--size);
+    translate: -50% 50%;
+    color: #8b8a87;
+    pointer-events: none;
+  }
+  .visor > * {
+    vector-effect: non-scaling-stroke;
+  }
+  .gap {
+    stroke: var(--ground);
+    stroke-width: 2;
+    stroke-linecap: butt;
+  }
+  /* A deeper gold than the knobs, so the engraving never reads as a control. */
+  .lens {
+    fill: var(--ground);
+    stroke: #c9963f;
+  }
+  /* Centered on the guide's three columns, and louder on the way down. */
+  .step-1 {
+    --at: 16.667%;
+    --size: 4.25rem;
+  }
+  .step-2 {
+    --at: 50%;
+    --size: 4.9rem;
+  }
+  .step-3 {
+    --at: 83.333%;
+  }
+  /* Clear of the hero link, which is shorter on tablets. */
+  @media (42rem < width <= 60rem) {
+    .step-1 {
+      --at: 32%;
+    }
+  }
+  @media (max-width: 42rem) {
+    .visor {
+      --size: 4rem;
+    }
+    .step-1 {
+      --size: 3.25rem;
+    }
+    .step-2 {
+      --size: 3.6rem;
+    }
+    /* Clear of the knob. */
+    .step-3 {
+      --at: 76%;
+    }
+  }
+  @media (forced-colors: active) {
+    .visor {
+      color: CanvasText;
+    }
+    .gap {
+      stroke: Canvas;
+    }
+    .lens {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+  }
+</style>

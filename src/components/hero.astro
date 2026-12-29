@@ -3,9 +3,11 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import landing from "../hypebot_landing_dusk.png";
 import Invite from "./invite.astro";
+import Knobs from "./knobs.astro";
+import VisorSeam from "./visor-seam.astro";
 ---
 
-<section class="marks" aria-labelledby="headline">
+<section class="relative" aria-labelledby="headline">
   <div class="pitch">
     <h1 id="headline">
       Walk in
@@ -31,17 +33,6 @@ import Invite from "./invite.astro";
     <p class="badge mono">
       <span class="lamp on"></span>
       Ready for voice // 00:15 max
-      <svg
-        class="signature"
-        viewBox="0 0 120 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M1 12H35L40 8L45 15L51 3L57 21L63 8L69 12H119"></path>
-      </svg>
     </p>
     <div class="screen">
       <Image
@@ -69,6 +60,8 @@ import Invite from "./invite.astro";
       </div>
     </dl>
   </div>
+  <VisorSeam step={1} />
+  <Knobs level={1} />
 </section>
 
 <style>
@@ -146,13 +139,6 @@ import Invite from "./invite.astro";
     font-weight: 600;
     text-transform: uppercase;
   }
-  /* The pulse from HypeBot's visor, engraved in the bezel. */
-  .signature {
-    flex: 0 1 7.5rem;
-    min-width: 0;
-    margin-left: auto;
-    color: var(--edge);
-  }
   .screen {
     flex: 1;
     display: grid;
@@ -228,9 +214,6 @@ import Invite from "./invite.astro";
       gap: 0.6rem;
       font-size: 0.75rem;
     }
-    .signature {
-      display: none;
-    }
     .screen {
       margin-inline: 0.65rem;
     }
@@ -261,6 +244,10 @@ import Invite from "./invite.astro";
     }
     .cue {
       padding-bottom: 1rem;
+    }
+    /* Room for the visor seam below. */
+    dl div {
+      padding-bottom: 1.5rem;
     }
   }
   @media (max-width: 22rem) {

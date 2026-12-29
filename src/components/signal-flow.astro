@@ -1,8 +1,10 @@
 ---
 import Invite from "./invite.astro";
+import Knobs from "./knobs.astro";
+import VisorSeam from "./visor-seam.astro";
 ---
 
-<section class="marks" aria-labelledby="guide">
+<section class="relative" aria-labelledby="guide">
   <header>
     <h2 id="guide">From invite to walkout.</h2>
     <p>
@@ -50,6 +52,24 @@ import Invite from "./invite.astro";
     <li>
       <span class="tag mono" aria-hidden="true">
         [03 // WALKOUT]
+        <svg
+          class="horns"
+          viewBox="0 0 27 29"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3.400 22.600C2.500 20 2.700 17.400 4.200 15.200L8.300 5.300C9.800 1.300 14 2.500 12.800 6L9.900 12.200C11.400 11.300 13.600 12 13.800 13.600C15.200 13 17 13.600 17.400 15.200L20.200 11C22.300 8 25.800 9.800 24.200 12.800L18.600 20.400C18.200 23.200 16.200 25.500 13.600 27.200C10.800 24.600 7.400 23 3.400 22.600Z"></path>
+          <path d="M8 6.200L11.700 8M6.200 10.200L9.900 12.200M19.700 12.200L22.500 14.700M13.800 13.600L12.600 19.600C14.600 21.400 16.800 19 17.400 15.200"></path>
+          <rect
+            x="6.500"
+            y="15.200"
+            width="5.800"
+            height="4.200"
+            rx="2.100"
+          ></rect>
+        </svg>
       </span>
       <div class="route" aria-hidden="true">
         <svg viewBox="0 0 40 32" fill="none" stroke="currentColor">
@@ -65,6 +85,8 @@ import Invite from "./invite.astro";
       </p>
     </li>
   </ol>
+  <VisorSeam step={3} />
+  <Knobs level={3} />
 </section>
 
 <style>
@@ -109,6 +131,15 @@ import Invite from "./invite.astro";
     color: var(--muted);
     font-size: 0.9rem;
     font-weight: 600;
+  }
+  /* His raised hand, once, where the walkout happens. */
+  .horns {
+    display: inline-block;
+    width: 1.9rem;
+    margin-block: -0.9rem -0.4rem;
+    margin-left: 0.5rem;
+    vertical-align: baseline;
+    stroke-width: 1.2;
   }
   /* One wire runs through all three steps, from icon to icon. */
   .route {
