@@ -1,7 +1,7 @@
 ---
 // A pair of volume knobs on the frame, one at each end of a section's bottom
-// line. HypeBot's chest speaker is drilled into the cap and the gold rim comes
-// from his camera lens. Each level turns further, from low to full.
+// line. The cap stands up on a hard side edge like the action key, and the gold
+// rim comes from HypeBot's camera lens. Each level turns further, low to full.
 interface Props {
   level: 0 | 1 | 2 | 3;
 }
@@ -15,29 +15,23 @@ const angle = marks[1 + level * 3];
 {["left", "right"].map((side) => (
   <svg
     class:list={["knob", side, { top: level === 0 }]}
-    viewBox="-13.5 -13.5 27 27"
+    viewBox="-15.5 -15.5 31 31"
     stroke-linecap="round"
     aria-hidden="true"
   >
-    <circle class="well" r="13.5" />
+    <circle class="well" r="15.5" />
     {marks.map((mark) => (
       <path
         class:list={["mark", { lit: mark <= angle }]}
-        d="M0-11.2V-12.8"
+        d="M0-13.2V-14.8"
         transform={`rotate(${mark})`}
       />
     ))}
-    <circle class="cap" r="8.6" />
-    <g class="holes">
-      <circle r="1.4" />
-      <circle cy="-3.8" r="1.1" />
-      <circle cx="3.8" r="1.1" />
-      <circle cy="3.8" r="1.1" />
-      <circle cx="-3.8" r="1.1" />
-    </g>
-    <g transform={`rotate(${angle})`}>
-      <path class="notch" d="M0-6.8V-9.4" />
-      <path class="pointer" d="M0-6.4V-8.8" />
+    <circle class="side" cy="1.6" r="9.9" />
+    <g transform="translate(0 -0.8)">
+      <circle class="rim" r="9.9" />
+      <circle class="cap" r="7.9" />
+      <path class="pointer" d="M0-3V-8.6" transform={`rotate(${angle})`} />
     </g>
   </svg>
 ))}
@@ -46,20 +40,20 @@ const angle = marks[1 + level * 3];
   .knob {
     position: absolute;
     z-index: 1;
-    bottom: -14px;
-    width: 27px;
-    height: 27px;
+    bottom: -16px;
+    width: 31px;
+    height: 31px;
     pointer-events: none;
   }
   /* The header's line sits inside its box, not on the edge. */
   .top {
-    bottom: -13px;
+    bottom: -15px;
   }
   .left {
-    left: -14px;
+    left: -16px;
   }
   .right {
-    right: -14px;
+    right: -16px;
   }
   .well {
     fill: var(--ground);
@@ -71,22 +65,17 @@ const angle = marks[1 + level * 3];
   .lit {
     stroke: var(--ink);
   }
+  .side {
+    fill: #80601f;
+  }
+  .rim {
+    fill: var(--gold);
+  }
   .cap {
     fill: #22252b;
-    stroke: var(--gold);
-    stroke-width: 1.6;
-  }
-  .holes {
-    fill: #c4c2bd;
-  }
-  /* Cuts the rim so the pointer reads against the gold. */
-  .notch {
-    stroke: #22252b;
-    stroke-width: 4;
-    stroke-linecap: butt;
   }
   .pointer {
     stroke: var(--ink);
-    stroke-width: 1.8;
+    stroke-width: 2.2;
   }
 </style>

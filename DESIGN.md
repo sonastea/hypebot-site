@@ -153,7 +153,7 @@ Off-white until the link and start time are valid, then Signal with a glow. One 
 
 ### Volume knobs
 
-A 27px dial at each end of a section line: a plus of five holes from his chest speaker, a Gold rim and eleven marks. They turn up from low at the header to full above the footer. Decorative, static and hidden from assistive technology.
+A 31px dial at each end of a section line: a plain dark cap with a Gold rim, a hard side edge (#80601f) like the action key's, one Ink pointer and eleven marks. Keep the cap free of holes or slots, which read as a screw head at this size. They turn up from low at the header to full above the footer. Decorative, static and hidden from assistive technology.
 
 ### Visor seams
 
