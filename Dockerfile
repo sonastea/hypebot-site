@@ -5,7 +5,7 @@ ENV PUBLIC_HYPEAPI="https://hypebot.dev"
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN npm install -g --allow-scripts=pnpm "$(node -p 'require("./package.json").packageManager')"
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --prod --frozen-lockfile
 COPY . .
 RUN pnpm build
 
